@@ -231,10 +231,10 @@
     ],
     "recognition": "TemplateMatch",
     "roi": [
-      40,
-      300,
-      160,
-      120
+      20,
+      2360,
+      240,
+      160
     ],
     "template": [
       "t_home.png"
@@ -290,10 +290,10 @@
     ],
     "recognition": "TemplateMatch",
     "roi": [
-      40,
-      300,
-      160,
-      120
+      20,
+      2360,
+      240,
+      160
     ],
     "template": [
       "t_home.png"
@@ -618,9 +618,9 @@
     "post_delay": 1200,
     "recognition": "TemplateMatch",
     "roi": [
-      10,
+      0,
       2340,
-      180,
+      240,
       160
     ],
     "target": true,
