@@ -614,6 +614,13 @@ private fun AboutLinks(
             onClick = onOpenWelcome,
         )
     }
+    // 临时联系邮箱：项目 metadata 里的 contact 还没写，先在外壳里挂一条，点了直接起邮件客户端
+    MaaSettingNavRow(
+        title = stringResource(R.string.settings_about_contact_email),
+        icon = MaaIcons.Contact,
+        onClick = { context.openLink(CONTACT_EMAIL_URI) },
+        external = true,
+    )
     // 联系方式通常就几行链接或表格，直接摊开并铺满卡内宽（对齐 MXU），不再点进 sheet
     metadata.contact?.let { body ->
         MaaSettingRow(
@@ -683,6 +690,9 @@ private fun Context.openLink(url: String) {
 }
 
 private const val APP_REPOSITORY_URL = "https://github.com/Aliothmoon/MaaFwApp"
+
+/** 临时联系邮箱：正式联系方式确定后换成 PI 的 contact 字段 */
+private const val CONTACT_EMAIL_URI = "mailto:3049992515@qq.com"
 
 @Composable
 private fun AboutSection(state: SessionUiState) {

@@ -164,6 +164,7 @@
     <string name="settings_telemetry">帮助改进本项目</string>
     <string name="settings_telemetry_desc">匿名发送崩溃与任务统计；任务失败时附带该任务的运行日志与出错截图，帮助发现常见问题</string>
     <string name="settings_about_welcome">查看欢迎信息</string>
+    <string name="settings_about_contact_email">联系邮箱（临时）</string>
     <string name="settings_about_contact">联系方式</string>
     <string name="settings_app_icon">应用图标</string>
     <string name="settings_app_icon_default">原图标</string>
