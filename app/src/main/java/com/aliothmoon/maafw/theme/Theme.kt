@@ -117,8 +117,8 @@ private val BlueDark = createDarkColorScheme(
     onPrimaryContainer = Color(0xFFDBEAFE)
 )
 
-/** 可选主题风格；DEFAULT 是暖石色 + 蓝，SEMI_DESIGN 取 Semi Design 的冷灰 + 品牌蓝 */
-enum class ThemeStyle { DEFAULT, SEMI_DESIGN }
+/** 可选主题风格；DEFAULT 暖石蓝、SEMI_DESIGN 冷灰蓝、HYPER_OS4 澎湃柔光玻璃、FLAT 扁平 */
+enum class ThemeStyle { DEFAULT, SEMI_DESIGN, HYPER_OS4, FLAT }
 
 // Semi Design 默认主题配色；色值取自 @douyinfe/semi-theme-default 的 _palette.scss / global.scss
 // （primary=blue-5 #0064FA，中性 grey 冷灰，暗色 palette 反转）
@@ -185,6 +185,138 @@ private val SemiDark = darkColorScheme(
     errorContainer = Color(0xFF901110),
     onErrorContainer = Color(0xFFFDBEAC),
 )
+
+// 澎湃 OS4 柔光玻璃：浅蓝白底 + 玻璃白面板，主色取系统蓝；深色承接同构明度
+private val HyperLight = lightColorScheme(
+    primary = Color(0xFF2F7BFF),
+    onPrimary = Color(0xFFFFFFFF),
+    primaryContainer = Color(0xFFE3EEFF),
+    onPrimaryContainer = Color(0xFF10418F),
+    secondary = Color(0xFF5F6B80),
+    onSecondary = Color(0xFFFFFFFF),
+    secondaryContainer = Color(0xFFEAF0FA),
+    onSecondaryContainer = Color(0xFF1B2436),
+    tertiary = Color(0xFF3AA0A0),
+    onTertiary = Color(0xFFFFFFFF),
+    tertiaryContainer = Color(0xFFE0F6F4),
+    onTertiaryContainer = Color(0xFF0C3B3B),
+    background = Color(0xFFF4F7FC),
+    onBackground = Color(0xFF14171C),
+    surface = Color(0xFFFFFFFF),
+    onSurface = Color(0xFF14171C),
+    surfaceVariant = Color(0xFFEEF2F9),
+    onSurfaceVariant = Color(0xFF5B6473),
+    surfaceContainerLowest = Color(0xFFFFFFFF),
+    surfaceContainerLow = Color(0xFFF8FAFE),
+    surfaceContainer = Color(0xFFF4F7FC),
+    surfaceContainerHigh = Color(0xFFEEF2F9),
+    surfaceContainerHighest = Color(0xFFE6EBF4),
+    outline = Color(0xFFD6DEEA),
+    outlineVariant = Color(0xFFE8EEF7),
+    error = Color(0xFFF0453A),
+    onError = Color(0xFFFFFFFF),
+    errorContainer = Color(0xFFFFE3E0),
+    onErrorContainer = Color(0xFF6B0F09),
+)
+
+private val HyperDark = darkColorScheme(
+    primary = Color(0xFF8DB6FF),
+    onPrimary = Color(0xFF0B2C5E),
+    primaryContainer = Color(0xFF17325C),
+    onPrimaryContainer = Color(0xFFD3E4FF),
+    secondary = Color(0xFFA8B4C8),
+    onSecondary = Color(0xFF1A2130),
+    secondaryContainer = Color(0xFF262F40),
+    onSecondaryContainer = Color(0xFFE3EAF7),
+    tertiary = Color(0xFF6FD3CE),
+    onTertiary = Color(0xFF042D2C),
+    tertiaryContainer = Color(0xFF123C3B),
+    onTertiaryContainer = Color(0xFFCBF7F4),
+    background = Color(0xFF0D1016),
+    onBackground = Color(0xFFE9EDF5),
+    surface = Color(0xFF161A21),
+    onSurface = Color(0xFFE9EDF5),
+    surfaceVariant = Color(0xFF20262F),
+    onSurfaceVariant = Color(0xFFB0BACB),
+    surfaceContainerLowest = Color(0xFF0A0C11),
+    surfaceContainerLow = Color(0xFF12151B),
+    surfaceContainer = Color(0xFF171B23),
+    surfaceContainerHigh = Color(0xFF222834),
+    surfaceContainerHighest = Color(0xFF2C3340),
+    outline = Color(0xFF3B4452),
+    outlineVariant = Color(0xFF262D38),
+    error = Color(0xFFFF8A80),
+    onError = Color(0xFF5C110C),
+    errorContainer = Color(0xFF7C1D16),
+    onErrorContainer = Color(0xFFFFDAD5),
+)
+
+// 扁平：纯白/纯黑 + 墨色主色，无阴影无渐变，只靠 1dp 描边分层
+private val FlatLight = lightColorScheme(
+    primary = Color(0xFF111318),
+    onPrimary = Color(0xFFFFFFFF),
+    primaryContainer = Color(0xFFF1F2F4),
+    onPrimaryContainer = Color(0xFF111318),
+    secondary = Color(0xFF5C6067),
+    onSecondary = Color(0xFFFFFFFF),
+    secondaryContainer = Color(0xFFF5F6F8),
+    onSecondaryContainer = Color(0xFF111318),
+    tertiary = Color(0xFF2F6BFF),
+    onTertiary = Color(0xFFFFFFFF),
+    tertiaryContainer = Color(0xFFEBF1FF),
+    onTertiaryContainer = Color(0xFF11306B),
+    background = Color(0xFFFFFFFF),
+    onBackground = Color(0xFF111318),
+    surface = Color(0xFFFFFFFF),
+    onSurface = Color(0xFF111318),
+    surfaceVariant = Color(0xFFF7F8FA),
+    onSurfaceVariant = Color(0xFF6A6F77),
+    surfaceContainerLowest = Color(0xFFFFFFFF),
+    surfaceContainerLow = Color(0xFFFFFFFF),
+    surfaceContainer = Color(0xFFFFFFFF),
+    surfaceContainerHigh = Color(0xFFF7F8FA),
+    surfaceContainerHighest = Color(0xFFF1F2F4),
+    outline = Color(0xFFE3E5E9),
+    outlineVariant = Color(0xFFEFF1F4),
+    error = Color(0xFFE5352B),
+    onError = Color(0xFFFFFFFF),
+    errorContainer = Color(0xFFFFE5E2),
+    onErrorContainer = Color(0xFF61100A),
+)
+
+private val FlatDark = darkColorScheme(
+    primary = Color(0xFFF2F3F5),
+    onPrimary = Color(0xFF111318),
+    primaryContainer = Color(0xFF2A2C31),
+    onPrimaryContainer = Color(0xFFF2F3F5),
+    secondary = Color(0xFFA9AEB6),
+    onSecondary = Color(0xFF111318),
+    secondaryContainer = Color(0xFF24262B),
+    onSecondaryContainer = Color(0xFFE8EAEE),
+    tertiary = Color(0xFF8DB2FF),
+    onTertiary = Color(0xFF0B2551),
+    tertiaryContainer = Color(0xFF1B335F),
+    onTertiaryContainer = Color(0xFFD9E4FF),
+    background = Color(0xFF0C0D0F),
+    onBackground = Color(0xFFEDEEF1),
+    surface = Color(0xFF151619),
+    onSurface = Color(0xFFEDEEF1),
+    surfaceVariant = Color(0xFF1D1F23),
+    onSurfaceVariant = Color(0xFFA5AAB3),
+    surfaceContainerLowest = Color(0xFF090A0B),
+    surfaceContainerLow = Color(0xFF121316),
+    surfaceContainer = Color(0xFF151619),
+    surfaceContainerHigh = Color(0xFF202226),
+    surfaceContainerHighest = Color(0xFF2A2C31),
+    outline = Color(0xFF3A3D42),
+    outlineVariant = Color(0xFF24262A),
+    error = Color(0xFFFF8F87),
+    onError = Color(0xFF5C0F0A),
+    errorContainer = Color(0xFF7C1F18),
+    onErrorContainer = Color(0xFFFFDAD6),
+)
+
+
 
 /** 徽章/状态用的语义配色对：content + container */
 data class MaaTone(val content: Color, val container: Color)
@@ -298,6 +430,8 @@ internal fun colorSchemeOf(style: ThemeStyle, dark: Boolean, pureBlack: Boolean 
     val scheme = when (style) {
         ThemeStyle.DEFAULT -> if (dark) BlueDark else BlueLight
         ThemeStyle.SEMI_DESIGN -> if (dark) SemiDark else SemiLight
+        ThemeStyle.HYPER_OS4 -> if (dark) HyperDark else HyperLight
+        ThemeStyle.FLAT -> if (dark) FlatDark else FlatLight
     }
     return if (dark && pureBlack) scheme.toPureBlack() else scheme
 }
@@ -324,6 +458,8 @@ private fun ColorScheme.toPureBlack(): ColorScheme = copy(
 private fun paletteOf(style: ThemeStyle, dark: Boolean): MaaPalette = when (style) {
     ThemeStyle.DEFAULT -> if (dark) DarkMaaPalette else LightMaaPalette
     ThemeStyle.SEMI_DESIGN -> if (dark) SemiDarkMaaPalette else SemiLightMaaPalette
+    ThemeStyle.HYPER_OS4 -> if (dark) DarkMaaPalette else LightMaaPalette
+    ThemeStyle.FLAT -> if (dark) DarkMaaPalette else LightMaaPalette
 }
 
 @Composable
@@ -335,14 +471,21 @@ fun MaaFwTheme(
     content: @Composable () -> Unit
 ) {
     val styleTokens = styleTokensOf(themeStyle)
-    val colorScheme = colorSchemeOf(themeStyle, darkTheme, pureBlack)
+    val opaqueScheme = colorSchemeOf(themeStyle, darkTheme, pureBlack)
+    // 澎湃柔光：整棵树的 surface 半透，露出 HyperGlassStage 的底色与光斑；
+    // 弹窗另开窗口、底下没有玻璃层，靠 OpaqueTheme 换回不透明配色
+    val colorScheme = if (themeStyle == ThemeStyle.HYPER_OS4) {
+        opaqueScheme.toGlass(HYPER_GLASS_ALPHA)
+    } else {
+        opaqueScheme
+    }
     val palette = paletteOf(themeStyle, darkTheme)
 
     CompositionLocalProvider(
         LocalMaaPalette provides palette,
         LocalMaaStyleTokens provides styleTokens,
         LocalThemeStyle provides themeStyle,
-        LocalOpaqueColorScheme provides colorScheme,
+        LocalOpaqueColorScheme provides opaqueScheme,
     ) {
         MaterialTheme(
             colorScheme = colorScheme,
@@ -359,6 +502,9 @@ fun MaaFwTheme(
 
 /** 有自定义背景时卡片与各级 surface 的不透明度 */
 const val GLASS_SURFACE_ALPHA = 0.82f
+
+/** 澎湃柔光玻璃的卡面不透明度：比壁纸玻璃更透，底色与光斑要能透出来 */
+const val HYPER_GLASS_ALPHA = 0.64f
 
 /**
  * 玻璃配色（移植自 MaaMeow）：页面底透明露出背景图，各级 surface 半透，前景 on* 色保持不透明

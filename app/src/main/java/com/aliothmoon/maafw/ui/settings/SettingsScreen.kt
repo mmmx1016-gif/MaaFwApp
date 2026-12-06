@@ -210,6 +210,8 @@ private fun DisplaySection(
             val styles = listOf(
                 ThemeStyle.DEFAULT to stringResource(R.string.settings_theme_style_default),
                 ThemeStyle.SEMI_DESIGN to stringResource(R.string.settings_theme_style_semi),
+                ThemeStyle.HYPER_OS4 to stringResource(R.string.settings_theme_style_hyper),
+                ThemeStyle.FLAT to stringResource(R.string.settings_theme_style_flat),
             )
             MaaSettingRow(
                 title = stringResource(R.string.settings_theme_style),

@@ -20,6 +20,8 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -120,6 +122,8 @@ import com.aliothmoon.maafw.settings.SettingsViewModel
 import com.aliothmoon.maafw.theme.MaaDesignTokens
 import com.aliothmoon.maafw.theme.MaaFwTheme
 import com.aliothmoon.maafw.theme.WallpaperBackdrop
+import com.aliothmoon.maafw.theme.HyperGlassStage
+import com.aliothmoon.maafw.theme.ThemeStyle
 import com.aliothmoon.maafw.theme.WallpaperHost
 import com.aliothmoon.maafw.wallpaper.WallpaperStore
 import com.aliothmoon.maafw.ui.wallpaper.WallpaperScreen
@@ -482,18 +486,32 @@ fun AppRoot(
                     layout(constraints.maxWidth, constraints.maxHeight) { placeable.place(0, 0) }
                 },
         ) {
+        // 澎湃柔光：底色 + 光斑铺在整棵树下面，卡片半透压上去；其它风格只是透传
+        val hyperUi = state.themeStyle == ThemeStyle.HYPER_OS4
         // 主 tab 与二级页面共用一张背景；弹窗另开窗口，在这层之外，配色仍是不透明的
+        HyperGlassStage(enabled = hyperUi) {
         WallpaperHost(image = wallpaperImage, settings = wallpaperSettings, parallax = wallpaperParallax) {
         Scaffold(
             modifier = Modifier.fillMaxSize(),
-            containerColor = MaterialTheme.colorScheme.background,
+            containerColor = if (hyperUi) Color.Transparent else MaterialTheme.colorScheme.background,
             bottomBar = {
                 Column {
                     HorizontalDivider(
                         thickness = MaaDesignTokens.Separator.thickness,
                         color = MaterialTheme.colorScheme.outline,
                     )
-                    Surface(color = MaterialTheme.colorScheme.surface) {
+                    Surface(
+                        modifier = if (hyperUi) {
+                            Modifier
+                                .padding(horizontal = 14.dp)
+                                .padding(bottom = 10.dp)
+                        } else {
+                            Modifier
+                        },
+                        shape = if (hyperUi) RoundedCornerShape(30.dp) else RectangleShape,
+                        color = MaterialTheme.colorScheme.surface,
+                        shadowElevation = if (hyperUi) 14.dp else 0.dp,
+                    ) {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -757,6 +775,8 @@ fun AppRoot(
         }
 
         }
+        }
+        // HyperGlassStage 的收尾
         }
 
         // 无条件挂在这一层：它注册的 SAF launcher 要活得比 sheet 的显隐久

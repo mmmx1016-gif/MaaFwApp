@@ -232,7 +232,39 @@ val SemiStyleTokens = MaaStyleTokens(
     cardElevation = 0.dp,
 )
 
+/**
+ * 澎湃 OS4 柔光玻璃：大圆角、弱投影，卡片半透 + 高光描边，层级靠玻璃感而不是阴影
+ */
+val HyperStyleTokens = MaaStyleTokens(
+    radii = MaaRadii(
+        card = 24.dp,
+        button = 18.dp,
+        inner = 14.dp,
+        segment = 12.dp,
+        large = 28.dp,
+    ),
+    cardElevation = 2.dp,
+    dragElevation = 10.dp,
+    cardInnerPadding = 18.dp,
+)
+
+/** 扁平：小圆角、零投影、零抬升，只靠 1dp 描边分层 */
+val FlatStyleTokens = MaaStyleTokens(
+    radii = MaaRadii(
+        card = 6.dp,
+        button = 4.dp,
+        inner = 4.dp,
+        segment = 2.dp,
+        large = 10.dp,
+    ),
+    cardElevation = 0.dp,
+    dragElevation = 0.dp,
+    cardInnerPadding = 14.dp,
+)
+
 fun styleTokensOf(style: ThemeStyle): MaaStyleTokens = when (style) {
     ThemeStyle.DEFAULT -> DefaultStyleTokens
     ThemeStyle.SEMI_DESIGN -> SemiStyleTokens
+    ThemeStyle.HYPER_OS4 -> HyperStyleTokens
+    ThemeStyle.FLAT -> FlatStyleTokens
 }
