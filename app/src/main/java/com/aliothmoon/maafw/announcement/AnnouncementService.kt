@@ -47,12 +47,18 @@ class AnnouncementService(
 
     suspend fun fetch(): Announcement? = withContext(Dispatchers.IO) {
         try {
-            val response = helper.get(URL)
-            if (response.code !in 200..299) {
-                Timber.tag("Announcement").w("fetch failed http=%d", response.code)
-                return@withContext null
-            }
-            val root = parseJsonObject(response.readBody()) ?: return@withContext null
+            // raw.githubusercontent 在部分网络不可达，jsDelivr 是同一份文件的 CDN 镜像
+            val root = URLS.firstNotNullOfOrNull { url ->
+                runCatching {
+                    val response = helper.get(url)
+                    if (response.code !in 200..299) {
+                        Timber.tag("Announcement").w("fetch %s http=%d", url, response.code)
+                        null
+                    } else {
+                        parseJsonObject(response.readBody())
+                    }
+                }.getOrNull()
+            } ?: return@withContext null
             val id = root.string("id")?.takeIf(String::isNotBlank) ?: return@withContext null
             val title = root.string("title")?.takeIf(String::isNotBlank) ?: return@withContext null
             val body = root.string("body").orEmpty()
@@ -79,8 +85,10 @@ class AnnouncementService(
     }
 
     private companion object {
-        const val URL =
-            "https://raw.githubusercontent.com/mmmx1016-gif/MaaFwApp/main/announcement.json"
+        val URLS = listOf(
+            "https://cdn.jsdelivr.net/gh/mmmx1016-gif/MaaFwApp@main/announcement.json",
+            "https://raw.githubusercontent.com/mmmx1016-gif/MaaFwApp/main/announcement.json",
+        )
         const val KEY_SEEN_ID = "seen_id"
     }
 }
