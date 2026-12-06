@@ -2,7 +2,7 @@
   "interface_version": 2,
   "name": "MaaSens",
   "label": "MaaSens",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "《超感穿梭》日常自动化：启动游戏、每日签到、领取补给卡、好友一键领取体力、退出应用，五个功能各自独立成任务。",
   "contact": "",
   "license": "",
