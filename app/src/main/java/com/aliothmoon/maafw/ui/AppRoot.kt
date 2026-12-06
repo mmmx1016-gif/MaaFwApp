@@ -649,6 +649,7 @@ fun AppRoot(
                         onIntent = viewModel::onIntent,
                         update = settingsState.update,
                         onSettingsIntent = settingsViewModel::onIntent,
+                        onViewAnnouncement = { settingsViewModel.onIntent(SettingsIntent.ViewAnnouncement) },
                         modifier = Modifier.fillMaxSize(),
                     )
                     TopDestination.Tasks -> TasksScreen(

@@ -203,6 +203,7 @@
     <string name="settings_update_channel_stable">正式版</string>
     <string name="settings_update_channel_beta">公测版</string>
     <string name="settings_update_check">检查更新</string>
+    <string name="home_view_announcement">查看公告</string>
     <string name="settings_update_checking">检查中…</string>
     <string name="settings_update_download">下载更新</string>
     <string name="settings_update_up_to_date">当前已是最新版本</string>

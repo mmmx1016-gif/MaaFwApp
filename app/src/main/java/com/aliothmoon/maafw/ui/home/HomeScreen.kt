@@ -92,6 +92,7 @@ fun HomeScreen(
     update: UpdatePanelState,
     onSettingsIntent: (SettingsIntent) -> Unit,
     modifier: Modifier = Modifier,
+    onViewAnnouncement: () -> Unit = {},
 ) {
     // 取 app 标签（profile 的 app.label）而非 PI 的 name：后者是 PI 自己的标识符，不是对外呈现的名字
     val context = LocalContext.current
@@ -129,7 +130,7 @@ fun HomeScreen(
                 ),
             verticalArrangement = Arrangement.spacedBy(MaaDesignTokens.Spacing.md),
         ) {
-            OverviewCard(state, update, onSettingsIntent)
+            OverviewCard(state, update, onSettingsIntent, onViewAnnouncement)
             SettingSearchTarget(SettingAnchors.RESOURCE) { ResourceCard(state, onIntent) }
             // 出不出卡得在锚点外判断：锚点的 Box 里空着也占一份 spacedBy 间距
             state.environment?.takeIf { it.controllerCandidates.size >= 2 }?.let { environment ->
@@ -148,6 +149,7 @@ private fun OverviewCard(
     state: SessionUiState,
     update: UpdatePanelState,
     onSettingsIntent: (SettingsIntent) -> Unit,
+    onViewAnnouncement: () -> Unit,
 ) {
     // 分辨率展示用设备真实屏幕尺寸（Misc.getScreenSize），与前后台 / 虚拟屏偏好无关
     val context = LocalContext.current
@@ -164,7 +166,7 @@ private fun OverviewCard(
             labelColor = MaterialTheme.colorScheme.onSurface,
             trailing = { ServiceStatusIndicator(status = state.serviceStatus) },
         )
-        UpdateSection(update, onSettingsIntent)
+        UpdateSection(update, onSettingsIntent, onViewAnnouncement)
     }
 }
 

@@ -99,6 +99,7 @@ private fun UpdateRowLabel(text: String) {
 internal fun UpdateSection(
     update: UpdatePanelState,
     onSettingsIntent: (SettingsIntent) -> Unit,
+    onViewAnnouncement: () -> Unit = {},
 ) {
     val settingsEnabled = !update.downloading
     var mirrorInfoVisible by remember { mutableStateOf(false) }
@@ -178,6 +179,23 @@ internal fun UpdateSection(
                     else R.string.settings_update_check,
                 ),
             )
+        }
+        // 公告走 GitHub 下发，不进商店审核；手动看一眼最新那条，不受「同 id 只弹一次」限制
+        MaaOutlinedButton(
+            onClick = onViewAnnouncement,
+            enabled = settingsEnabled,
+            modifier = Modifier.fillMaxWidth(),
+            colors = ButtonDefaults.outlinedButtonColors(
+                contentColor = MaterialTheme.colorScheme.primary,
+            ),
+        ) {
+            Icon(
+                imageVector = MaaIcons.Announcement,
+                contentDescription = null,
+                modifier = Modifier.size(MaaDesignTokens.IconSize.md),
+            )
+            Spacer(Modifier.width(MaaDesignTokens.Spacing.sm))
+            Text(text = stringResource(R.string.home_view_announcement))
         }
     }
     if (mirrorInfoVisible) {

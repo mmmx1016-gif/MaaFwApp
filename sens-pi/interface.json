@@ -2,7 +2,7 @@
   "interface_version": 2,
   "name": "MaaSens",
   "label": "MaaSens",
-  "version": "0.3.5",
+  "version": "0.3.6",
   "description": "《超感穿梭》日常自动化：启动游戏、每日签到、领取补给卡、好友一键领取体力、退出应用，五个功能各自独立成任务。",
   "contact": "",
   "license": "**MaaSens 外壳：MaaFwApp**（AGPL-3.0）\n\n本应用基于 AliothMoon 的 MaaFwApp 修改，按 GNU Affero General Public License v3.0 分发，源码见 https://github.com/mmmx1016-gif/MaaFwApp 。\n\n**自动化框架：MaaFramework**（LGPL-3.0）\n\nMaaFramework 及其 Android 绑定按 GNU Lesser General Public License v3.0 分发，源码见 https://github.com/MaaXYZ/MaaFramework 。\n\n**界面组件：Semi Design / Jetpack Compose** 依各自 Apache-2.0 授权使用。\n\n完整许可证文本随源码提供：仓库根目录 LICENSE（AGPL-3.0）与 MaaFramework 的 COPYING.LESSER。",

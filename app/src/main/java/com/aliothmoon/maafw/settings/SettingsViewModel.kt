@@ -211,6 +211,10 @@ class SettingsViewModel(
             SettingsIntent.CancelDownload -> downloadJob?.cancel()
             SettingsIntent.DismissUpdatePrompt -> updateOperation.update { it.copy(updatePrompt = null) }
             SettingsIntent.DismissUpdateError -> updateOperation.update { it.copy(errorPrompt = null) }
+            SettingsIntent.ViewAnnouncement -> viewModelScope.launch {
+                _announcement.value = null
+                _announcement.value = announcementService.fetch(ignoreSeen = true)
+            }
             SettingsIntent.CheckAnnouncement -> viewModelScope.launch {
                 if (_announcement.value == null) {
                     _announcement.value = announcementService.fetch()

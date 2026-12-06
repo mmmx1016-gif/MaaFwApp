@@ -45,7 +45,7 @@ class AnnouncementService(
 ) {
     private val prefs = context.getSharedPreferences("maa_announcement", Context.MODE_PRIVATE)
 
-    suspend fun fetch(): Announcement? = withContext(Dispatchers.IO) {
+    suspend fun fetch(ignoreSeen: Boolean = false): Announcement? = withContext(Dispatchers.IO) {
         try {
             // raw.githubusercontent 在部分网络不可达，jsDelivr 是同一份文件的 CDN 镜像
             val root = URLS.firstNotNullOfOrNull { url ->
@@ -64,7 +64,7 @@ class AnnouncementService(
             val body = root.string("body").orEmpty()
             val enabled = root.boolean("enabled") ?: true
             if (!enabled) return@withContext null
-            if (id == prefs.getString(KEY_SEEN_ID, null)) return@withContext null
+            if (!ignoreSeen && id == prefs.getString(KEY_SEEN_ID, null)) return@withContext null
             Announcement(
                 id = id,
                 title = title,

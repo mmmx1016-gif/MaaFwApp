@@ -210,6 +210,7 @@
     <string name="settings_update_channel_stable">Stable</string>
     <string name="settings_update_channel_beta">Beta</string>
     <string name="settings_update_check">Check for updates</string>
+    <string name="home_view_announcement">View announcement</string>
     <string name="settings_update_checking">Checking…</string>
     <string name="settings_update_download">Download update</string>
     <string name="settings_update_up_to_date">You are up to date</string>
