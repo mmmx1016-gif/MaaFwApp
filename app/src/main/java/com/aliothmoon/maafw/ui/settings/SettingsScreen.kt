@@ -481,15 +481,6 @@ private fun UpdateSection(
                 onCheckedChange = { onSettingsIntent(SettingsIntent.SetAutoCheckUpdate(it)) },
             )
         }
-        SettingSearchTarget(SettingAnchors.AUTO_DOWNLOAD_UPDATE) {
-            MaaSettingSwitchRow(
-                title = stringResource(R.string.settings_update_auto_download),
-                icon = MaaIcons.Download,
-                checked = update.autoDownloadUpdate,
-                enabled = update.autoCheckUpdate && settingsEnabled,
-                onCheckedChange = { onSettingsIntent(SettingsIntent.SetAutoDownloadUpdate(it)) },
-            )
-        }
     }
 }
 

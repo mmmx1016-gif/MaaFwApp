@@ -1,7 +1,5 @@
 package com.aliothmoon.maafw.theme
 
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.VectorConverter
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -14,28 +12,19 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.input.pointer.PointerEventPass
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.delay
 import kotlin.math.cos
 import kotlin.math.sin
 
 /**
- * 澎湃 OS4 的「柔光玻璃」底层：浅色渐变的底 + 三团缓慢漂移的低饱和光斑
+ * 澎湃 OS4 的「柔光玻璃」底层：近白底色 + 两团极淡的冷光缓慢漂移
  *
- * 只画底色，不承载内容；卡片是半透的（[HYPER_GLASS_ALPHA]），压在它上面才有玻璃的通透感
+ * 不做彩色渐变——柔光玻璃是白玻璃，颜色只做“环境色”级别的微差；卡片半透压在上面，
+ * 透出来的是这点微光，而不是一片紫粉云雾
  */
 @Composable
 fun HyperGlassBackdrop(modifier: Modifier = Modifier) {
@@ -44,28 +33,26 @@ fun HyperGlassBackdrop(modifier: Modifier = Modifier) {
     val phase by transition.animateFloat(
         initialValue = 0f,
         targetValue = 1f,
-        animationSpec = infiniteRepeatable(tween(26000, easing = LinearEasing), RepeatMode.Restart),
+        animationSpec = infiniteRepeatable(tween(32000, easing = LinearEasing), RepeatMode.Restart),
         label = "phase",
     )
     val breathe by transition.animateFloat(
-        initialValue = 0.92f,
-        targetValue = 1.08f,
-        animationSpec = infiniteRepeatable(tween(9000, easing = FastOutSlowInEasing), RepeatMode.Reverse),
+        initialValue = 0.94f,
+        targetValue = 1.06f,
+        animationSpec = infiniteRepeatable(tween(12000, easing = FastOutSlowInEasing), RepeatMode.Reverse),
         label = "breathe",
     )
 
-    val top = if (dark) Color(0xFF0C1017) else Color(0xFFF8FAFF)
-    val bottom = if (dark) Color(0xFF11151D) else Color(0xFFEDF2FA)
-    // 环境色：冷蓝为主、紫与青做副光；暗色下压暗保持可读
-    val orbA = if (dark) Color(0xFF3E6BAF) else Color(0xFFBBD7FF)
-    val orbB = if (dark) Color(0xFF574A8F) else Color(0xFFD6C9FF)
-    val orbC = if (dark) Color(0xFF1F6D6A) else Color(0xFFBFEFEA)
+    val top = if (dark) Color(0xFF0F1217) else Color(0xFFFCFDFE)
+    val bottom = if (dark) Color(0xFF141821) else Color(0xFFF3F6FA)
+    val orbA = if (dark) Color(0xFF2A3C57) else Color(0xFFDCE7F6)
+    val orbB = if (dark) Color(0xFF1F3A3C) else Color(0xFFE7F1F0)
 
     Canvas(modifier.fillMaxSize()) {
         drawRect(Brush.verticalGradient(listOf(top, bottom)))
         val w = size.width
         val h = size.height
-        val orbR = w * 0.72f * breathe
+        val orbR = w * 0.95f * breathe
         fun orb(cx: Float, cy: Float, color: Color, alpha: Float, radius: Float) {
             drawCircle(
                 brush = Brush.radialGradient(
@@ -78,34 +65,27 @@ fun HyperGlassBackdrop(modifier: Modifier = Modifier) {
             )
         }
         orb(
-            cx = w * (0.15f + 0.10f * sin(phase * 6.28f)),
-            cy = h * (0.12f + 0.06f * cos(phase * 6.28f)),
+            cx = w * (0.12f + 0.08f * sin(phase * 6.28f)),
+            cy = h * (0.10f + 0.05f * cos(phase * 6.28f)),
             color = orbA,
-            alpha = if (dark) 0.55f else 0.80f,
+            alpha = if (dark) 0.30f else 0.22f,
             radius = orbR,
         )
         orb(
-            cx = w * (0.92f - 0.12f * cos(phase * 6.28f)),
-            cy = h * (0.42f + 0.10f * sin(phase * 6.28f)),
+            cx = w * (0.90f - 0.08f * cos(phase * 6.28f)),
+            cy = h * (0.72f + 0.06f * sin(phase * 6.28f)),
             color = orbB,
-            alpha = if (dark) 0.40f else 0.62f,
-            radius = orbR * 0.86f,
-        )
-        orb(
-            cx = w * (0.30f + 0.16f * cos(phase * 6.28f + 1.6f)),
-            cy = h * (0.88f + 0.05f * sin(phase * 6.28f + 1.6f)),
-            color = orbC,
-            alpha = if (dark) 0.35f else 0.55f,
-            radius = orbR * 0.78f,
+            alpha = if (dark) 0.22f else 0.16f,
+            radius = orbR * 0.9f,
         )
     }
 }
 
 /**
- * 澎湃柔光舞台：铺底 + 托住内容 + 顶层跟手光效
+ * 澎湃柔光舞台：底色在内容之下，不接管任何指针事件
  *
- * 光效挂在祖先的 [PointerEventPass.Initial]，手指还没落到具体控件时就先记下位置，
- * 绘制层本身不挂 pointerInput，不会抢子组件的点击（「点按有光、拖拽有光」）
+ * 交互光效统一交给 MaaPressIndication（按下时在组件轮廓内铺一层极淡的内容色），
+ * 不再做“光斑跟着手指跑”——那是聚光灯，不是柔光
  */
 @Composable
 fun HyperGlassStage(
@@ -113,71 +93,8 @@ fun HyperGlassStage(
     enabled: Boolean = true,
     content: @Composable () -> Unit,
 ) {
-    var pointer by remember { mutableStateOf<Offset?>(null) }
-    var hasGlow by remember { mutableStateOf(false) }
-    val glow = remember { Animatable(Offset.Zero, Offset.VectorConverter) }
-    val glowAlpha = remember { Animatable(0f) }
-    val density = LocalDensity.current
-    val reach = with(density) { 220.dp.toPx() }
-
-    LaunchedEffect(pointer) {
-        val target = pointer
-        if (target == null) return@LaunchedEffect
-        if (hasGlow) glow.animateTo(target, tween(220, easing = FastOutSlowInEasing)) else { glow.snapTo(target); hasGlow = true }
-        glowAlpha.animateTo(1f, tween(160))
-        delay(520)
-        glowAlpha.animateTo(0f, tween(760, easing = FastOutSlowInEasing))
-    }
-
-    Box(
-        modifier = modifier
-            .fillMaxSize()
-            .then(
-                if (!enabled) Modifier else Modifier.pointerInput(Unit) {
-                    awaitPointerEventScope {
-                        while (true) {
-                            val event = awaitPointerEvent(PointerEventPass.Initial)
-                            val change = event.changes.lastOrNull() ?: continue
-                            pointer = change.position
-                        }
-                    }
-                },
-            ),
-    ) {
+    Box(modifier = modifier.fillMaxSize()) {
         if (enabled) HyperGlassBackdrop()
         content()
-        if (enabled) {
-            Canvas(Modifier.fillMaxSize()) {
-                val a = glowAlpha.value
-                if (a <= 0.01f) return@Canvas
-                val center = glow.value
-                val r = reach * (0.86f + 0.14f * a)
-                // 外圈是带环境色偏移的柔光，内圈略亮一点模拟玻璃高光
-                drawCircle(
-                    brush = Brush.radialGradient(
-                        colors = listOf(
-                            Color(0x33BFD8FF).copy(alpha = 0.34f * a),
-                            Color(0x33FFFFFF).copy(alpha = 0.16f * a),
-                            Color.Transparent,
-                        ),
-                        center = center,
-                        radius = r,
-                    ),
-                    radius = r,
-                    center = center,
-                    blendMode = BlendMode.Plus,
-                )
-                drawCircle(
-                    brush = Brush.radialGradient(
-                        colors = listOf(Color(0x66FFFFFF).copy(alpha = 0.30f * a), Color.Transparent),
-                        center = center,
-                        radius = r * 0.42f,
-                    ),
-                    radius = r * 0.42f,
-                    center = center,
-                    blendMode = BlendMode.Plus,
-                )
-            }
-        }
     }
 }

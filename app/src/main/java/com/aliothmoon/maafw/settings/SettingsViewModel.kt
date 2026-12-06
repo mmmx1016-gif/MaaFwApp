@@ -204,7 +204,7 @@ class SettingsViewModel(
     /**
      * 启动自检：等设置读盘与 PI 就绪后查一次；VM 存活期内只跑这一回。
      * 不写 checkResult（首页不出现结果行）；已是最新弹 Toast（与手动检查同一句），失败照弹错误窗，
-     * 发现新版本按自动下载开关走静默下载或弹「发现新版本」dialog
+     * 发现新版本一律弹「发现新版本」dialog（含更新说明，由用户决定是否更新）
      *
      * 例外是「更新源缺少配置」：PI 不配更新源是合法选择，用户改不了，每次启动都弹只是噪音；手动检查照常报
      */
@@ -241,12 +241,8 @@ class SettingsViewModel(
             }
             return
         }
-        updateOperation.update { it.copy(checking = false, checkResult = result) }
-        if (appSettings.autoDownloadUpdate.value) {
-            downloadUpdate()
-        } else {
-            updateOperation.update { it.copy(updatePrompt = available) }
-        }
+        // 发现新版本一律弹「更新公告 + 是否更新」，不再按自动下载开关静默跑
+        updateOperation.update { it.copy(checking = false, checkResult = result, updatePrompt = available) }
     }
 
     private suspend fun checkUpdate() {

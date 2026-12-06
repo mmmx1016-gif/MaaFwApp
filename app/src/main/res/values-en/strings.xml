@@ -153,7 +153,7 @@
     <string name="settings_ui_scale_preview">Preview: drag the slider and this text scales with it</string>
     <string name="settings_theme_style_default">Default</string>
     <string name="settings_theme_style_semi">Semi Design</string>
-    <string name="settings_theme_style_hyper">HyperOS 4 Soft Glass</string>
+    <string name="settings_theme_style_hyper">Soft Glass</string>
     <string name="settings_theme_style_flat">Flat</string>
     <string name="settings_language">Language</string>
     <string name="settings_run_mode">Run mode</string>

@@ -78,6 +78,7 @@ import com.aliothmoon.maafw.theme.MaaDesignTokens
 import com.aliothmoon.maafw.theme.MaaIcons
 import com.aliothmoon.maafw.theme.MaaMotion
 import com.aliothmoon.maafw.theme.MaaTheme
+import com.aliothmoon.maafw.theme.ThemeStyle
 import com.aliothmoon.maafw.theme.MaaTone
 import com.aliothmoon.maafw.ui.i18n.asUiText
 
@@ -451,12 +452,18 @@ fun MaaCardSurface(
     border: BorderStroke = BorderStroke(MaaDesignTokens.Separator.thickness, MaterialTheme.colorScheme.outline),
     content: @Composable () -> Unit,
 ) {
+    // 澎湃柔光：卡片靠一圈 1dp 白色高光边勾出玻璃厚度，投影会被半透色染成脏灰
+    val glassBorder = if (MaaTheme.themeStyle == ThemeStyle.HYPER_OS4) {
+        BorderStroke(1.dp, Color.White.copy(alpha = 0.55f))
+    } else {
+        border
+    }
     Surface(
         modifier = modifier,
         shape = MaterialTheme.shapes.medium,
         color = color,
         shadowElevation = MaaTheme.style.cardElevation,
-        border = border,
+        border = glassBorder,
         content = content,
     )
 }

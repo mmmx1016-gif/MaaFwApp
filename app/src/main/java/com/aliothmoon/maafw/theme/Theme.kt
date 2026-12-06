@@ -382,6 +382,25 @@ private val SemiDarkMaaPalette = MaaPalette(
     switchOff = Color(0xFFA7ABB0),
 )
 
+/**
+ * 澎湃柔光专用玻璃：卡面 0.78 白，内层容器只给 0.2~0.45
+ *
+ * 不能直接套 [toGlass] 的同一个 alpha：白玻璃层层相叠会越叠越白，
+ * 卡片里再放一张卡就变成一块实心白板（真机上就是那个方块）
+ */
+fun ColorScheme.toHyperGlass(): ColorScheme = copy(
+    background = Color.Transparent,
+    surface = surface.copy(alpha = 0.78f),
+    surfaceVariant = surfaceVariant.copy(alpha = 0.55f),
+    surfaceBright = surfaceBright.copy(alpha = 0.78f),
+    surfaceDim = surfaceDim.copy(alpha = 0.78f),
+    surfaceContainer = surfaceContainer.copy(alpha = 0.62f),
+    surfaceContainerLow = surfaceContainerLow.copy(alpha = 0.32f),
+    surfaceContainerLowest = surfaceContainerLowest.copy(alpha = 0.24f),
+    surfaceContainerHigh = surfaceContainerHigh.copy(alpha = 0.46f),
+    surfaceContainerHighest = surfaceContainerHighest.copy(alpha = 0.40f),
+)
+
 val LocalMaaPalette = staticCompositionLocalOf { LightMaaPalette }
 
 val LocalMaaStyleTokens = staticCompositionLocalOf { DefaultStyleTokens }
@@ -475,7 +494,7 @@ fun MaaFwTheme(
     // 澎湃柔光：整棵树的 surface 半透，露出 HyperGlassStage 的底色与光斑；
     // 弹窗另开窗口、底下没有玻璃层，靠 OpaqueTheme 换回不透明配色
     val colorScheme = if (themeStyle == ThemeStyle.HYPER_OS4) {
-        opaqueScheme.toGlass(HYPER_GLASS_ALPHA)
+        opaqueScheme.toHyperGlass()
     } else {
         opaqueScheme
     }

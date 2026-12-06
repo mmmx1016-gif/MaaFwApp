@@ -243,8 +243,8 @@ val HyperStyleTokens = MaaStyleTokens(
         segment = 12.dp,
         large = 28.dp,
     ),
-    cardElevation = 2.dp,
-    dragElevation = 10.dp,
+    cardElevation = 0.dp,
+    dragElevation = 6.dp,
     cardInnerPadding = 18.dp,
 )
 

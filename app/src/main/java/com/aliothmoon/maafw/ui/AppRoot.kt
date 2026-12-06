@@ -40,6 +40,10 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.DateRange
+import androidx.compose.material.icons.rounded.List
+import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.filled.Checklist
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Schedule
@@ -120,6 +124,7 @@ import com.aliothmoon.maafw.settings.SettingsIntent
 import com.aliothmoon.maafw.settings.SettingsEffect
 import com.aliothmoon.maafw.settings.SettingsViewModel
 import com.aliothmoon.maafw.theme.MaaDesignTokens
+import com.aliothmoon.maafw.theme.MaaTheme
 import com.aliothmoon.maafw.theme.MaaFwTheme
 import com.aliothmoon.maafw.theme.WallpaperBackdrop
 import com.aliothmoon.maafw.theme.HyperGlassStage
@@ -172,11 +177,28 @@ private enum class TopDestination(
     @param:StringRes val labelRes: Int,
     val outlinedIcon: ImageVector,
     val filledIcon: ImageVector,
+    /** 柔光玻璃用的圆润面图标 */
+    val softIcon: ImageVector,
 ) {
-    Home(R.string.nav_home, Icons.Outlined.Home, Icons.Filled.Home),
-    Tasks(R.string.nav_tasks, Icons.Outlined.Checklist, Icons.Filled.Checklist),
-    Schedule(R.string.nav_schedule, Icons.Outlined.Schedule, Icons.Filled.Schedule),
-    Settings(R.string.nav_settings, Icons.Outlined.Settings, Icons.Filled.Settings),
+    Home(R.string.nav_home, Icons.Outlined.Home, Icons.Filled.Home, Icons.Rounded.Home),
+    Tasks(
+        R.string.nav_tasks,
+        Icons.Outlined.Checklist,
+        Icons.Filled.Checklist,
+        Icons.Rounded.List,
+    ),
+    Schedule(
+        R.string.nav_schedule,
+        Icons.Outlined.Schedule,
+        Icons.Filled.Schedule,
+        Icons.Rounded.DateRange,
+    ),
+    Settings(
+        R.string.nav_settings,
+        Icons.Outlined.Settings,
+        Icons.Filled.Settings,
+        Icons.Rounded.Settings,
+    ),
 }
 
 /** 二级页面：有自定义背景时自带一层同样的背景，随转场一起滑，盖住下面的主 tab */
@@ -503,8 +525,9 @@ fun AppRoot(
                     Surface(
                         modifier = if (hyperUi) {
                             Modifier
+                                .navigationBarsPadding()
                                 .padding(horizontal = 14.dp)
-                                .padding(bottom = 10.dp)
+                                .padding(bottom = 8.dp)
                         } else {
                             Modifier
                         },
@@ -515,7 +538,7 @@ fun AppRoot(
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .navigationBarsPadding()
+                                .then(if (hyperUi) Modifier else Modifier.navigationBarsPadding())
                                 .height(BottomBarHeight)
                                 .selectableGroup(),
                         ) {
@@ -542,8 +565,13 @@ fun AppRoot(
                                     horizontalAlignment = Alignment.CenterHorizontally,
                                     verticalArrangement = Arrangement.Center,
                                 ) {
+                                    val icon = when (MaaTheme.themeStyle) {
+                                        ThemeStyle.HYPER_OS4 -> destination.softIcon
+                                        ThemeStyle.FLAT -> destination.outlinedIcon
+                                        else -> if (selected) destination.filledIcon else destination.outlinedIcon
+                                    }
                                     Icon(
-                                        imageVector = if (selected) destination.filledIcon else destination.outlinedIcon,
+                                        imageVector = icon,
                                         contentDescription = stringResource(destination.labelRes),
                                         tint = tint,
                                     )
