@@ -16,6 +16,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import com.aliothmoon.maafw.R
 import com.aliothmoon.maafw.announcement.Announcement
@@ -54,11 +55,27 @@ fun AnnouncementDialog(announcement: Announcement, onDismiss: () -> Unit) {
                         .verticalScroll(rememberScrollState()),
                 ) {
                     if (announcement.body.isNotBlank()) {
-                        MaaMarkdown(
-                            text = announcement.body,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurface,
-                        )
+                        when (announcement.format) {
+                            // Markwon 本身就带 HtmlPlugin，纯 HTML 正文按同样路径渲染，不另起一套 WebView
+                            "markdown", "html" -> MaaMarkdown(
+                                text = announcement.body,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                            // XML 是代码不是富文本：等宽直出，避免标签被当 HTML 吞掉
+                            "xml" -> Text(
+                                text = announcement.body.trim(),
+                                style = MaterialTheme.typography.bodyMedium.copy(
+                                    fontFamily = FontFamily.Monospace,
+                                ),
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                            else -> Text(
+                                text = announcement.body.trim(),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                        }
                     }
                 }
             },

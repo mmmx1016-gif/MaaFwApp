@@ -19,6 +19,12 @@ import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.add
+import kotlinx.serialization.json.buildJsonArray
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
+import kotlinx.serialization.json.putJsonObject
+import java.time.LocalDate
 
 sealed interface RunPlanResult {
     data class Success(val plan: RunPlan) : RunPlanResult
@@ -148,6 +154,10 @@ object RunPlanBuilder {
                 patches = patches,
                 diagnostics = diagnostics,
             )
+            // 签到要按“今天几号”点格子：日期由系统算，不再让用户在选项里挑
+            if (task.name.contains("签到") && task.name != "启动超感穿梭") {
+                patches += signinDayPatch()
+            }
             runtimeTasks += RuntimeTask(
                 taskName = task.name,
                 entry = task.entry,
@@ -369,4 +379,22 @@ object RunPlanBuilder {
     }
 
     private fun runtimeError(source: String, message: UiText) = Diagnostic.error(source, message)
+
+    /**
+     * 签到页日期格坐标：5 列，列宽 225、行高 216，首格中心 (137,570)
+     *
+     * 页面按自然月排布，日期只由当天是几号决定，因此这里按系统日期算，选项里不再暴露给用户
+     */
+    private fun signinDayPatch(today: LocalDate = LocalDate.now()): JsonObject {
+        val day = today.dayOfMonth.coerceIn(1, 31)
+        val col = (day - 1) % 5
+        val row = (day - 1) / 5
+        val x = 137 + 225 * col
+        val y = 570 + 216 * row
+        return buildJsonObject {
+            putJsonObject("签到当天") {
+                put("target", buildJsonArray { add(x); add(y) })
+            }
+        }
+    }
 }

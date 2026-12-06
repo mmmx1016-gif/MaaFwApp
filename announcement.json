@@ -1,6 +1,7 @@
 {
-  "id": "2026-12-07-test-2",
-  "title": "测试公告（第二版）",
-  "body": "这是第二次下发，用来验证链路。\n\n能看到说明公告正常；改文件 push、换 id 就会再弹一次。",
+  "id": "2026-12-07-format-demo",
+  "title": "0.3.8 已发布",
+  "format": "markdown",
+  "body": "### 这版改了什么\n\n- **签到不用手选了**：按当天日期自动点格子\n- **失败处理只在启动任务出现**，其余任务失败直接跑下一个\n- 公告正文现在支持 `markdown` / `html` / `xml` / `text` 四格式\n\n> 字段 `format` 不填时按 markdown 处理。\n\n详情见 [Release](https://github.com/mmmx1016-gif/MaaFwApp/releases)。",
   "enabled": true
 }

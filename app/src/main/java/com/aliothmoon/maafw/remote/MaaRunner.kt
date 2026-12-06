@@ -1,5 +1,6 @@
 package com.aliothmoon.maafw.remote
 
+import android.graphics.BitmapFactory
 import com.aliothmoon.maafw.IMaaRunnerCallback
 import com.aliothmoon.maafw.bridge.NativeBridgeLib
 import com.aliothmoon.maafw.constant.DefaultDisplayConfig
@@ -13,6 +14,7 @@ import com.aliothmoon.maafw.maa.MaaLoggingLevel
 import com.aliothmoon.maafw.maa.MaaStatus
 import com.aliothmoon.maafw.remote.internal.PrimaryDisplayManager
 import com.aliothmoon.maafw.remote.internal.VirtualDisplayManager
+import com.aliothmoon.maafw.runner.RuntimeTaskPayload
 import com.aliothmoon.maafw.runner.AgentPayload
 import com.aliothmoon.maafw.runner.PrepareFailureCode
 import com.aliothmoon.maafw.runner.RunOutcome
@@ -127,6 +129,68 @@ class MaaRunner(
     /** 由 [AgentHost] 等 child 退出的那条线程调用；不在这里重拉，下一轮 [prepareAgents] 见它死了自会整批重来 */
     fun onAgentExited(exit: AgentExit) {
         notify { onAgentExited(exit.index, exit.executable, exit.exitCode, exit.crashReport) }
+    }
+
+    /**
+     * 启动自检：抓图尺寸必须与 PI 的坐标口径一致
+     *
+     * MaaFramework 会把截图按 screenshot target size 缩放（默认短边 720），ROI 却仍按 PI 写的原始像素算，
+     * 一旦两边不一致，所有 ROI 都会被判越界删除，识别全灭，最后表现为「明明能跳过却杀进程重进」。
+     * 这里主动抓一帧核对，尺寸对不上就直接在日志里点名，省得再靠 maafw.log 猜
+     */
+    /**
+     * 关掉框架默认的截图短边 720 缩放
+     *
+     * 缩放后 ROI 仍按原图坐标算，会整片越界；这里把短边目标置 0 表示不缩放，并回读返回值确认真的设上了
+     */
+    private fun applyScreenshotScaleOption(lib: MaaFrameworkLibrary, ctrl: Pointer?) {
+        runCatching {
+            val zero = Memory(4).apply { setInt(0, 0) }
+            val ok = lib.MaaControllerSetOption(
+                ctrl,
+                CTRL_OPTION_SCREENSHOT_TARGET_SHORT_SIDE,
+                zero,
+                4,
+            )
+            Ln.i("screenshot short side option set, result=$ok")
+        }.onFailure { Ln.w("screenshot short side option failed: ${it.message}") }
+    }
+
+    private fun verifyCaptureSize(ctrl: Pointer?, payload: RunPlanPayload) {
+        runCatching {
+            val lib = MaaFrameworkLoader.library ?: return
+            val id = lib.MaaControllerPostScreencap(ctrl)
+            if (id == INVALID_ID) return
+            if (lib.MaaControllerWait(ctrl, id) != MaaStatus.SUCCEEDED) {
+                Ln.w("resolution-check: screencap failed, skip size check")
+                return
+            }
+            val buffer = lib.MaaImageBufferCreate() ?: return
+            try {
+                if (lib.MaaControllerCachedImage(ctrl, buffer).toInt() == 0) return
+                if (lib.MaaImageBufferIsEmpty(buffer).toInt() != 0) return
+                val size = lib.MaaImageBufferGetEncodedSize(buffer)
+                if (size <= 0) return
+                val data = lib.MaaImageBufferGetEncoded(buffer) ?: return
+                val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                BitmapFactory.decodeByteArray(data.getByteArray(0, size.toInt()), 0, size.toInt(), options)
+                val actualWidth = options.outWidth
+                val actualHeight = options.outHeight
+                if (actualWidth <= 0 || actualHeight <= 0) return
+                val expectedWidth = payload.screenWidth
+                val expectedHeight = payload.screenHeight
+                if (actualWidth != expectedWidth || actualHeight != expectedHeight) {
+                    Ln.e(
+                        "resolution-check: capture ${actualWidth}x${actualHeight} != PI coordinate space " +
+                            "${expectedWidth}x$expectedHeight, ROI 会整片越界；检查 screenshot target size 与运行模式"
+                    )
+                } else {
+                    Ln.i("resolution-check: capture ${actualWidth}x${actualHeight} matches PI")
+                }
+            } finally {
+                lib.MaaImageBufferDestroy(buffer)
+            }
+        }.onFailure { Ln.w("resolution-check failed: ${it.message}") }
     }
 
     /**
@@ -300,10 +364,15 @@ class MaaRunner(
                 val success = status == MaaStatus.SUCCEEDED
                 if (!success) {
                     anyFailed = true
-                    abortRemaining = true
-                    // 前置任务失败（比如游戏没拉起到位），后面的任务不要再盲跑，直接取消剩余项
-                    cancelled = true
-                    Ln.w("MaaRunner: task ${task.taskName} failed, cancel remaining tasks")
+                    // 只有启动任务失败才值得取消剩余项（游戏都没拉起来，后面必然全空跑）。
+                    // 签到/补给/体力这类页面任务失败一律放过，继续跑后面的，避免一个识别没对上就整轮白跑
+                    if (isStartupTask(task)) {
+                        abortRemaining = true
+                        cancelled = true
+                        Ln.w("MaaRunner: startup task ${task.taskName} failed, cancel remaining tasks")
+                    } else {
+                        Ln.w("MaaRunner: task ${task.taskName} failed, continue with next task")
+                    }
                 }
                 // PostStop 一发，在跑的任务就带着失败从 Wait 返回：外壳叫停的不算任务自己失败。
                 // 只认外壳的 stop，pipeline 经 agent 自己 PostStop 的照旧算失败
@@ -349,6 +418,9 @@ class MaaRunner(
         while (lib.MaaTaskerStopping(handle).toInt() != 0) Thread.sleep(TASKER_STOP_POLL_MILLIS)
         Ln.i("MaaRunner: tasker stopped after ${System.currentTimeMillis() - since}ms")
     }
+
+    private fun isStartupTask(task: RuntimeTaskPayload): Boolean =
+        task.taskName == STARTUP_TASK_NAME || task.entry == STARTUP_TASK_NAME
 
     private fun isStopRequested(): Boolean = synchronized(lifecycleLock) {
         running && stopRequested
@@ -414,15 +486,7 @@ class MaaRunner(
                 ?: return PrepareFailure.of(PrepareFailureCode.CONTROLLER_CREATE, "MaaAndroidNativeControllerCreate failed: $config")
             lib.MaaControllerAddSink(ctrl, eventSink, null)
             // 关掉截图缩放：框架默认把截图短边压到 720，坐标/ROI 仍按原图算，ROI 会整片越界
-            runCatching {
-                val zero = Memory(4).apply { setInt(0, 0) }
-                lib.MaaControllerSetOption(
-                    ctrl,
-                    CTRL_OPTION_SCREENSHOT_TARGET_SHORT_SIDE,
-                    zero,
-                    4,
-                )
-            }.onFailure { Ln.w("screenshot short side option failed: ${it.message}") }
+            applyScreenshotScaleOption(lib, ctrl)
             val ctrlId = lib.MaaControllerPostConnection(ctrl)
             if (ctrlId == INVALID_ID || lib.MaaControllerWait(
                     ctrl,
@@ -432,10 +496,13 @@ class MaaRunner(
                 lib.MaaControllerDestroy(ctrl)
                 return PrepareFailure.of(PrepareFailureCode.CONTROLLER_CONNECT, "controller connection failed")
             }
+            // 连接后再设一次：部分 Option 只在 ControllerAgent 建成后生效，前后各设一次最稳
+            applyScreenshotScaleOption(lib, ctrl)
             // Tasker 手里是旧 controller 的裸指针，跟着一起退
             retired = RetiredHandles(controller, takeTasker())
             controller = ctrl
             boundDisplayId = displayId
+            verifyCaptureSize(ctrl, payload)
         }
 
         try {
@@ -753,6 +820,9 @@ class MaaRunner(
     }
 
     private companion object {
+        /** PI 里第一个任务的名字；它失败说明游戏没拉起来，后面任务没必要再跑 */
+        const val STARTUP_TASK_NAME = "启动超感穿梭"
+
         /** MaaCtrlOption_ScreenshotTargetShortSide；置 0 表示不缩放，认图与坐标同在原始分辨率 */
         const val CTRL_OPTION_SCREENSHOT_TARGET_SHORT_SIDE = 2
 

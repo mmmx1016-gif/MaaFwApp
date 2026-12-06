@@ -44,6 +44,9 @@ interface MaaFrameworkLibrary : Library {
 
     fun MaaControllerPostConnection(ctrl: Pointer?): Long
 
+    /** 主动抓一帧，返回 MaaCtrlId；用于启动时核对抓图尺寸与 PI 坐标系 */
+    fun MaaControllerPostScreencap(ctrl: Pointer?): Long
+
     fun MaaControllerWait(ctrl: Pointer?, id: Long): Int
 
     fun MaaControllerConnected(ctrl: Pointer?): Byte

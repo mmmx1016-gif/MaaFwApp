@@ -32,6 +32,8 @@ data class Announcement(
     val body: String,
     val enabled: Boolean,
     val expireAt: String?,
+    /** 正文格式：markdown / html / xml / text；缺省按 markdown 处理（Markwon 同时透传 HTML 子集） */
+    val format: String = "markdown",
 )
 
 /**
@@ -71,6 +73,7 @@ class AnnouncementService(
                 body = body,
                 enabled = enabled,
                 expireAt = root.string("expire_at"),
+                format = normalizeFormat(root.string("format")),
             )
         } catch (e: CancellationException) {
             throw e
@@ -78,6 +81,15 @@ class AnnouncementService(
             Timber.tag("Announcement").w(e, "fetch failed")
             null
         }
+    }
+
+    private fun normalizeFormat(raw: String?): String = when (raw?.trim()?.lowercase()) {
+        null, "", "md", "markdown" -> "markdown"
+        "htm", "html" -> "html"
+        "xml" -> "xml"
+        "txt", "text", "plain" -> "text"
+        // 认不出的格式按 markdown 渲染：Markdown 对纯文本是恒等输出，不会把标记直出给用户
+        else -> "markdown"
     }
 
     fun markSeen(id: String) {
