@@ -95,6 +95,14 @@ fun WallpaperHost(
 fun WallpaperBackdrop(content: @Composable () -> Unit) {
     val backdrop = LocalWallpaperBackdrop.current
     if (backdrop == null) {
+        // 柔光玻璃没有自定义壁纸时，二级页得自己铺一层不透明底，否则会透出下面的主 tab
+        if (LocalThemeStyle.current == ThemeStyle.HYPER_OS4) {
+            Box(Modifier.fillMaxSize()) {
+                HyperGlassBackdrop()
+                content()
+            }
+            return
+        }
         content()
         return
     }

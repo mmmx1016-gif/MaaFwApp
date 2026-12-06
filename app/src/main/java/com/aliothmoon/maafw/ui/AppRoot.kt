@@ -74,6 +74,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
@@ -610,6 +611,27 @@ fun AppRoot(
                     // 键盘让位交给具体页去挂：挂在这里等于每帧重测四个 tab
                     .consumeWindowInsets(padding),
             ) { page ->
+                // 柔光玻璃：每个页自己铺一层不透明渐变，pager 会同时组合相邻页，
+                // 页面透明时两页文字会叠在一屏上
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .then(
+                            if (hyperUi) {
+                                Modifier.background(
+                                    Brush.verticalGradient(
+                                        if (darkTheme) {
+                                            listOf(Color(0xFF0F1217), Color(0xFF141821))
+                                        } else {
+                                            listOf(Color(0xFFFAFBFD), Color(0xFFF2F5FA))
+                                        },
+                                    ),
+                                )
+                            } else {
+                                Modifier
+                            },
+                        ),
+                ) {
                 when (TopDestination.entries[page]) {
                     TopDestination.Home -> HomeScreen(
                         state = state,
@@ -676,6 +698,7 @@ fun AppRoot(
                         },
                         modifier = Modifier.fillMaxSize(),
                     )
+                }
                 }
             }
         }

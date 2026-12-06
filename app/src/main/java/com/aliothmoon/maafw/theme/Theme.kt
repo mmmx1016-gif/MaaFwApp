@@ -389,12 +389,14 @@ private val SemiDarkMaaPalette = MaaPalette(
  * 卡片里再放一张卡就变成一块实心白板（真机上就是那个方块）
  */
 fun ColorScheme.toHyperGlass(): ColorScheme = copy(
-    background = Color.Transparent,
-    surface = surface.copy(alpha = 0.78f),
-    surfaceVariant = surfaceVariant.copy(alpha = 0.55f),
+    // 底色必须不透明：主 tab 的 pager 会同时组合相邻页，二级页也盖在主 tab 上；
+    // 透明底会让两页文字互相透出来（真机上就是一屏两套字）
+    background = background,
+    surface = surface.copy(alpha = 0.88f),
+    surfaceVariant = surfaceVariant.copy(alpha = 0.62f),
     surfaceBright = surfaceBright.copy(alpha = 0.78f),
     surfaceDim = surfaceDim.copy(alpha = 0.78f),
-    surfaceContainer = surfaceContainer.copy(alpha = 0.62f),
+    surfaceContainer = surfaceContainer.copy(alpha = 0.70f),
     surfaceContainerLow = surfaceContainerLow.copy(alpha = 0.32f),
     surfaceContainerLowest = surfaceContainerLowest.copy(alpha = 0.24f),
     surfaceContainerHigh = surfaceContainerHigh.copy(alpha = 0.46f),
