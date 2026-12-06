@@ -3,6 +3,8 @@ package com.aliothmoon.maafw.settings
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.aliothmoon.maafw.BuildConfig
+import com.aliothmoon.maafw.announcement.Announcement
+import com.aliothmoon.maafw.announcement.AnnouncementService
 import com.aliothmoon.maafw.R
 import com.aliothmoon.maafw.SystemApkInstaller
 import com.aliothmoon.maafw.domain.ProjectMetadata
@@ -30,6 +32,7 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
@@ -62,6 +65,7 @@ class SettingsViewModel(
     private val updateService: UpdateService,
     private val updateDownloader: OkHttpUpdateDownloader,
     private val apkInstaller: SystemApkInstaller,
+    private val announcementService: AnnouncementService,
     private val currentVersion: String = BuildConfig.VERSION_NAME,
     /** 按安装包自己的 ABI 更新，不按设备：装 universal 的不会被换成单 ABI 包 */
     private val abi: AndroidAbi = AndroidAbi.fromPackageAbi(BuildConfig.MAFW_PACKAGE_ABI),
@@ -81,7 +85,16 @@ class SettingsViewModel(
     /** 本进程里最近一次验成有效的 CDK 与结果 */
     private var verifiedCdk: Pair<String, CdkVerification.Valid>? = null
 
+    private val _announcement = MutableStateFlow<Announcement?>(null)
+
+    /** 仓库 announcement.json 里的公告；null 表示没有要弹的 */
+    val announcement: StateFlow<Announcement?> = _announcement.asStateFlow()
+
     init {
+        viewModelScope.launch {
+            appSettings.loaded.first { it }
+            _announcement.value = announcementService.fetch()
+        }
         viewModelScope.launch { startupUpdateCheck() }
         // 填完 CDK 停一会儿就验一次；进设置页那次由界面发 VerifyCdk
         viewModelScope.launch {
@@ -198,6 +211,10 @@ class SettingsViewModel(
             SettingsIntent.CancelDownload -> downloadJob?.cancel()
             SettingsIntent.DismissUpdatePrompt -> updateOperation.update { it.copy(updatePrompt = null) }
             SettingsIntent.DismissUpdateError -> updateOperation.update { it.copy(errorPrompt = null) }
+            SettingsIntent.DismissAnnouncement -> {
+                _announcement.value?.let { announcementService.markSeen(it.id) }
+                _announcement.value = null
+            }
         }
     }
 

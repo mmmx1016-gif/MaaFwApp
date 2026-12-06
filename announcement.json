@@ -1,0 +1,6 @@
+{
+  "id": "2026-12-07-1",
+  "title": "MaaSens 公告",
+  "body": "后续公告都走这个文件，改完 push 就会在下次启动时弹给用户。\n\n- `enabled`：false 即下线，不再弹\n- `id`：换一个 id 才会重新弹；同一条只弹一次\n- `body`：支持 Markdown",
+  "enabled": false
+}

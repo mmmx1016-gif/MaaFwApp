@@ -132,6 +132,7 @@ import com.aliothmoon.maafw.theme.ThemeStyle
 import com.aliothmoon.maafw.theme.WallpaperHost
 import com.aliothmoon.maafw.wallpaper.WallpaperStore
 import com.aliothmoon.maafw.ui.wallpaper.WallpaperScreen
+import com.aliothmoon.maafw.ui.components.AnnouncementDialog
 import com.aliothmoon.maafw.ui.components.MaaDiagnosticList
 import com.aliothmoon.maafw.ui.components.MaaMarkdownSheet
 import com.aliothmoon.maafw.ui.components.MaaPromptDialog
@@ -455,6 +456,14 @@ fun AppRoot(
             bodies = state.welcomePrompt,
             onDismiss = { viewModel.onIntent(SessionIntent.DismissWelcome) },
         )
+
+        val announcement by settingsViewModel.announcement.collectAsStateWithLifecycle()
+        announcement?.let { item ->
+            AnnouncementDialog(
+                announcement = item,
+                onDismiss = { settingsViewModel.onIntent(SettingsIntent.DismissAnnouncement) },
+            )
+        }
 
         UpdatePromptDialog(
             update = settingsState.update,

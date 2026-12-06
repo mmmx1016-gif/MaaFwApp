@@ -48,6 +48,7 @@ val viewModelModule = module {
             updateService = get(),
             updateDownloader = get(),
             apkInstaller = get(),
+            announcementService = get(),
         )
     }
 }

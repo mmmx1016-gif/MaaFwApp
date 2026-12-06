@@ -1,0 +1,86 @@
+package com.aliothmoon.maafw.announcement
+
+import android.content.Context
+import com.aliothmoon.maafw.util.HttpClientHelper
+import com.aliothmoon.maafw.util.boolean
+import com.aliothmoon.maafw.util.parseJsonObject
+import com.aliothmoon.maafw.util.readBody
+import com.aliothmoon.maafw.util.string
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import timber.log.Timber
+import kotlin.coroutines.cancellation.CancellationException
+
+/**
+ * 应用公告：放在仓库根目录的 `announcement.json`，走 raw.githubusercontent 直读
+ *
+ * 不依赖任何应用商店 / 推送 SDK，改一次文件、push 一次就完成下发；`enabled=false` 即下线
+ *
+ * ```json
+ * {
+ *   "id": "2026-12-07-1",
+ *   "title": "公告标题",
+ *   "body": "支持 **Markdown** 的正文",
+ *   "enabled": true,
+ *   "expire_at": "2026-12-31"
+ * }
+ * ```
+ */
+data class Announcement(
+    val id: String,
+    val title: String,
+    val body: String,
+    val enabled: Boolean,
+    val expireAt: String?,
+)
+
+/**
+ * 拉取与去重
+ *
+ * 同一条公告（id 相同）只弹一次，用户点「知道了」后记在本地；换 id 才会再次出现
+ */
+class AnnouncementService(
+    private val helper: HttpClientHelper,
+    context: Context,
+) {
+    private val prefs = context.getSharedPreferences("maa_announcement", Context.MODE_PRIVATE)
+
+    suspend fun fetch(): Announcement? = withContext(Dispatchers.IO) {
+        try {
+            val response = helper.get(URL)
+            if (response.code !in 200..299) {
+                Timber.tag("Announcement").w("fetch failed http=%d", response.code)
+                return@withContext null
+            }
+            val root = parseJsonObject(response.readBody()) ?: return@withContext null
+            val id = root.string("id")?.takeIf(String::isNotBlank) ?: return@withContext null
+            val title = root.string("title")?.takeIf(String::isNotBlank) ?: return@withContext null
+            val body = root.string("body").orEmpty()
+            val enabled = root.boolean("enabled") ?: true
+            if (!enabled) return@withContext null
+            if (id == prefs.getString(KEY_SEEN_ID, null)) return@withContext null
+            Announcement(
+                id = id,
+                title = title,
+                body = body,
+                enabled = enabled,
+                expireAt = root.string("expire_at"),
+            )
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Timber.tag("Announcement").w(e, "fetch failed")
+            null
+        }
+    }
+
+    fun markSeen(id: String) {
+        prefs.edit().putString(KEY_SEEN_ID, id).apply()
+    }
+
+    private companion object {
+        const val URL =
+            "https://raw.githubusercontent.com/mmmx1016-gif/MaaFwApp/main/announcement.json"
+        const val KEY_SEEN_ID = "seen_id"
+    }
+}
