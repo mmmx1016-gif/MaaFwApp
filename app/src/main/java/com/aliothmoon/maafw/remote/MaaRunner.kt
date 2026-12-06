@@ -277,6 +277,7 @@ class MaaRunner(
 
             var anyFailed = false
             var cancelled = false
+            var abortRemaining = false
             payload.tasks.forEachIndexed { index, task ->
                 if (cancelled) return@forEachIndexed
                 if (stopRequested(lib)) {
@@ -297,7 +298,13 @@ class MaaRunner(
                 }
                 val status = lib.MaaTaskerWait(currentTasker, taskId)
                 val success = status == MaaStatus.SUCCEEDED
-                if (!success) anyFailed = true
+                if (!success) {
+                    anyFailed = true
+                    abortRemaining = true
+                    // 前置任务失败（比如游戏没拉起到位），后面的任务不要再盲跑，直接取消剩余项
+                    cancelled = true
+                    Ln.w("MaaRunner: task ${task.taskName} failed, cancel remaining tasks")
+                }
                 // PostStop 一发，在跑的任务就带着失败从 Wait 返回：外壳叫停的不算任务自己失败。
                 // 只认外壳的 stop，pipeline 经 agent 自己 PostStop 的照旧算失败
                 val stopped = !success && isStopRequested()
@@ -310,7 +317,7 @@ class MaaRunner(
             }
 
             outcome = when {
-                cancelled -> RunOutcome.CANCELLED
+                cancelled && !abortRemaining -> RunOutcome.CANCELLED
                 anyFailed -> RunOutcome.COMPLETED_WITH_FAILURES
                 else -> RunOutcome.COMPLETED
             }

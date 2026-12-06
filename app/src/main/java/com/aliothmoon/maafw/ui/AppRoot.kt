@@ -458,6 +458,17 @@ fun AppRoot(
             onDismiss = { viewModel.onIntent(SessionIntent.DismissWelcome) },
         )
 
+        // 冷启动那次可能网络还没就绪，回到前台再补查一次
+        DisposableEffect(scheduleLifecycleOwner) {
+            val observer = LifecycleEventObserver { _, event ->
+                if (event == Lifecycle.Event.ON_RESUME) {
+                    settingsViewModel.onIntent(SettingsIntent.CheckAnnouncement)
+                }
+            }
+            scheduleLifecycleOwner.lifecycle.addObserver(observer)
+            onDispose { scheduleLifecycleOwner.lifecycle.removeObserver(observer) }
+        }
+
         val announcement by settingsViewModel.announcement.collectAsStateWithLifecycle()
         announcement?.let { item ->
             AnnouncementDialog(
@@ -537,7 +548,7 @@ fun AppRoot(
                             Modifier
                                 .navigationBarsPadding()
                                 .padding(horizontal = 14.dp)
-                                .padding(bottom = 8.dp)
+                                .padding(bottom = 14.dp)
                         } else {
                             Modifier
                         },

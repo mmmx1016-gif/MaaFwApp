@@ -110,6 +110,8 @@ sealed interface SettingsIntent {
     data object DismissUpdatePrompt : SettingsIntent
 
     /** 关掉 GitHub 公告；记下 id，同一条不再弹 */
+    data object CheckAnnouncement : SettingsIntent
+
     data object DismissAnnouncement : SettingsIntent
     data object DismissUpdateError : SettingsIntent
 }

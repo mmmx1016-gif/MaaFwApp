@@ -61,6 +61,8 @@ import com.aliothmoon.maafw.settings.SettingsIntent
 import com.aliothmoon.maafw.settings.SettingsUiState
 import com.aliothmoon.maafw.theme.MaaDesignTokens
 import com.aliothmoon.maafw.theme.ThemeStyle
+import com.aliothmoon.maafw.util.LauncherIcon
+import com.aliothmoon.maafw.util.LauncherIconStyle
 import com.aliothmoon.maafw.ui.components.MaaDescriptionPanel
 import com.aliothmoon.maafw.ui.components.MaaMarkdown
 import com.aliothmoon.maafw.ui.components.MaaMarkdownSheet
@@ -245,6 +247,23 @@ private fun DisplaySection(
                 footer = { LanguageChoice(state, onIntent) },
             )
         }
+        // 只换桌面图标：三个 alias 的 enable/disable，跟主题、任务都无关
+        val iconContext = LocalContext.current
+        var iconStyle by remember { mutableStateOf(LauncherIcon.current(iconContext)) }
+        MaaSettingRow(
+            title = stringResource(R.string.settings_app_icon),
+            icon = MaaIcons.Palette,
+            footer = {
+                MaaSingleChoiceFlow(
+                    options = LauncherIconStyle.entries.map { it to stringResource(it.label) },
+                    selected = iconStyle,
+                    onSelect = { style ->
+                        iconStyle = style
+                        LauncherIcon.apply(iconContext, style)
+                    },
+                )
+            },
+        )
     }
 }
 

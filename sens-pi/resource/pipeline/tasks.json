@@ -25,10 +25,10 @@
     "post_delay": 900,
     "recognition": "TemplateMatch",
     "roi": [
-      0,
-      400,
-      1156,
-      260
+      20,
+      405,
+      1115,
+      100
     ],
     "target": [
       578,
@@ -37,8 +37,8 @@
     "template": [
       "t_notice.png"
     ],
-    "threshold": 0.8,
-    "timeout": 12000
+    "threshold": 0.9,
+    "timeout": 30000
   },
   "体力再点空白": {
     "action": "Click",
@@ -84,8 +84,8 @@
     "template": [
       "t_tapstart.png"
     ],
-    "threshold": 0.8,
-    "timeout": 12000
+    "threshold": 0.9,
+    "timeout": 20000
   },
   "体力确认关闭": {
     "action": "DoNothing",
@@ -98,37 +98,37 @@
     ],
     "recognition": "TemplateMatch",
     "roi": [
-      0,
-      400,
-      1156,
-      260
+      20,
+      405,
+      1115,
+      100
     ],
     "template": [
       "t_notice.png"
     ],
-    "threshold": 0.8,
+    "threshold": 0.9,
     "timeout": 3000
   },
   "体力等待主页": {
     "action": "DoNothing",
     "next": [
-      "进入好友"
+      "体力主页2"
     ],
     "on_error": [
-      "进入好友"
+      "体力主页2"
     ],
     "recognition": "TemplateMatch",
     "roi": [
-      990,
-      320,
-      166,
-      200
+      592,
+      308,
+      118,
+      100
     ],
     "template": [
-      "t_home.png"
+      "t_friend.png"
     ],
-    "threshold": 0.8,
-    "timeout": 15000
+    "threshold": 0.9,
+    "timeout": 240000
   },
   "体力跳过": {
     "action": "Click",
@@ -141,17 +141,17 @@
     "post_delay": 600,
     "recognition": "TemplateMatch",
     "roi": [
-      700,
-      80,
-      456,
-      220
+      845,
+      135,
+      325,
+      120
     ],
     "target": true,
     "template": [
       "t_skip.png"
     ],
-    "threshold": 0.8,
-    "timeout": 45000
+    "threshold": 0.9,
+    "timeout": 240000
   },
   "关闭公告": {
     "action": "Click",
@@ -164,10 +164,10 @@
     "post_delay": 900,
     "recognition": "TemplateMatch",
     "roi": [
-      0,
-      400,
-      1156,
-      250
+      20,
+      405,
+      1115,
+      100
     ],
     "target": [
       578,
@@ -176,8 +176,8 @@
     "template": [
       "t_notice.png"
     ],
-    "threshold": 0.8,
-    "timeout": 12000
+    "threshold": 0.9,
+    "timeout": 30000
   },
   "再点空白": {
     "action": "Click",
@@ -193,11 +193,12 @@
   },
   "启动失败清理": {
     "action": "StopApp",
-    "next": [
-      "终止任务"
-    ],
     "package": "com.nightfun.sensultra",
-    "recognition": "DirectHit"
+    "recognition": "DirectHit",
+    "post_delay": 1500,
+    "next": [
+      "重试启动"
+    ]
   },
   "启动超感穿梭": {
     "action": "StartApp",
@@ -223,24 +224,25 @@
     "recognition": "DirectHit"
   },
   "检查已签到": {
+    "action": "DoNothing",
     "next": [
-      "已签到完成"
+      "检查已签到2"
     ],
     "on_error": [
       "启动失败清理"
     ],
     "recognition": "TemplateMatch",
     "roi": [
-      20,
-      2360,
-      240,
-      160
+      592,
+      308,
+      118,
+      100
     ],
     "template": [
-      "t_home.png"
+      "t_friend.png"
     ],
-    "threshold": 0.8,
-    "timeout": 8000
+    "threshold": 0.9,
+    "timeout": 15000
   },
   "点击开始": {
     "action": "Click",
@@ -256,7 +258,7 @@
       620,
       2240
     ],
-    "timeout": 12000
+    "timeout": 20000
   },
   "确认公告关闭": {
     "action": "DoNothing",
@@ -269,37 +271,37 @@
     ],
     "recognition": "TemplateMatch",
     "roi": [
-      0,
-      400,
-      1156,
-      250
+      20,
+      405,
+      1115,
+      100
     ],
     "template": [
       "t_notice.png"
     ],
-    "threshold": 0.8,
+    "threshold": 0.9,
     "timeout": 3000
   },
   "等待主页": {
     "action": "DoNothing",
     "next": [
-      "进入补给卡"
+      "等待主页2"
     ],
     "on_error": [
-      "进入补给卡"
+      "等待主页2"
     ],
     "recognition": "TemplateMatch",
     "roi": [
-      20,
-      2360,
-      240,
-      160
+      592,
+      308,
+      118,
+      100
     ],
     "template": [
-      "t_home.png"
+      "t_friend.png"
     ],
-    "threshold": 0.8,
-    "timeout": 12000
+    "threshold": 0.9,
+    "timeout": 18000
   },
   "等待商城": {
     "action": "DoNothing",
@@ -307,19 +309,19 @@
       "领取补给卡"
     ],
     "on_error": [
-      "领取补给卡"
+      "页面失败清理"
     ],
     "recognition": "TemplateMatch",
     "roi": [
-      0,
-      150,
-      340,
-      200
+      35,
+      172,
+      235,
+      125
     ],
     "template": [
       "t_shop.png"
     ],
-    "threshold": 0.8,
+    "threshold": 0.9,
     "timeout": 12000
   },
   "等待好友页": {
@@ -328,19 +330,19 @@
       "一键领取"
     ],
     "on_error": [
-      "一键领取"
+      "页面失败清理"
     ],
     "recognition": "TemplateMatch",
     "roi": [
-      20,
-      120,
-      260,
-      130
+      30,
+      138,
+      205,
+      100
     ],
     "template": [
       "t_friends_title.png"
     ],
-    "threshold": 0.8,
+    "threshold": 0.9,
     "timeout": 10000
   },
   "等待开屏": {
@@ -354,17 +356,17 @@
     "post_delay": 600,
     "recognition": "TemplateMatch",
     "roi": [
-      680,
-      80,
-      470,
-      240
+      845,
+      135,
+      325,
+      120
     ],
     "target": true,
     "template": [
       "t_skip.png"
     ],
-    "threshold": 0.8,
-    "timeout": 60000
+    "threshold": 0.9,
+    "timeout": 240000
   },
   "等待签到页": {
     "action": "DoNothing",
@@ -376,16 +378,16 @@
     ],
     "recognition": "TemplateMatch",
     "roi": [
-      0,
-      60,
-      520,
-      240
+      30,
+      108,
+      315,
+      115
     ],
     "template": [
       "t_signin.png"
     ],
-    "threshold": 0.8,
-    "timeout": 60000
+    "threshold": 0.9,
+    "timeout": 240000
   },
   "签到当天": {
     "action": "Click",
@@ -419,7 +421,7 @@
     "template": [
       "t_gift.png"
     ],
-    "threshold": 0.8,
+    "threshold": 0.9,
     "timeout": 8000
   },
   "签到累计25": {
@@ -442,7 +444,7 @@
     "template": [
       "t_gift.png"
     ],
-    "threshold": 0.8,
+    "threshold": 0.9,
     "timeout": 8000
   },
   "签到累计7": {
@@ -465,7 +467,7 @@
     "template": [
       "t_gift.png"
     ],
-    "threshold": 0.8,
+    "threshold": 0.9,
     "timeout": 8000
   },
   "终止任务": {
@@ -483,10 +485,10 @@
     "post_delay": 900,
     "recognition": "TemplateMatch",
     "roi": [
-      0,
-      400,
-      1156,
-      260
+      20,
+      405,
+      1115,
+      100
     ],
     "target": [
       578,
@@ -495,8 +497,8 @@
     "template": [
       "t_notice.png"
     ],
-    "threshold": 0.8,
-    "timeout": 12000
+    "threshold": 0.9,
+    "timeout": 30000
   },
   "补给再点空白": {
     "action": "Click",
@@ -538,8 +540,8 @@
     "template": [
       "t_tapstart.png"
     ],
-    "threshold": 0.8,
-    "timeout": 12000
+    "threshold": 0.9,
+    "timeout": 20000
   },
   "补给确认关闭": {
     "action": "DoNothing",
@@ -552,37 +554,37 @@
     ],
     "recognition": "TemplateMatch",
     "roi": [
-      0,
-      400,
-      1156,
-      260
+      20,
+      405,
+      1115,
+      100
     ],
     "template": [
       "t_notice.png"
     ],
-    "threshold": 0.8,
+    "threshold": 0.9,
     "timeout": 3000
   },
   "补给等待主页": {
     "action": "DoNothing",
     "next": [
-      "进入补给卡"
+      "补给主页2"
     ],
     "on_error": [
-      "进入补给卡"
+      "补给主页2"
     ],
     "recognition": "TemplateMatch",
     "roi": [
-      990,
-      320,
-      166,
-      200
+      592,
+      308,
+      118,
+      100
     ],
     "template": [
-      "t_home.png"
+      "t_friend.png"
     ],
-    "threshold": 0.8,
-    "timeout": 12000
+    "threshold": 0.9,
+    "timeout": 240000
   },
   "补给跳过": {
     "action": "Click",
@@ -595,17 +597,17 @@
     "post_delay": 600,
     "recognition": "TemplateMatch",
     "roi": [
-      700,
-      80,
-      456,
-      220
+      845,
+      135,
+      325,
+      120
     ],
     "target": true,
     "template": [
       "t_skip.png"
     ],
-    "threshold": 0.8,
-    "timeout": 45000
+    "threshold": 0.9,
+    "timeout": 240000
   },
   "返回主页": {
     "action": "Click",
@@ -618,16 +620,16 @@
     "post_delay": 1200,
     "recognition": "TemplateMatch",
     "roi": [
-      0,
-      2340,
-      240,
-      160
+      45,
+      2378,
+      95,
+      80
     ],
     "target": true,
     "template": [
       "t_back.png"
     ],
-    "threshold": 0.8,
+    "threshold": 0.9,
     "timeout": 10000
   },
   "返回主页2": {
@@ -641,16 +643,16 @@
     "post_delay": 1200,
     "recognition": "TemplateMatch",
     "roi": [
-      0,
-      2320,
-      260,
-      190
+      45,
+      2378,
+      95,
+      80
     ],
     "target": true,
     "template": [
       "t_back.png"
     ],
-    "threshold": 0.8,
+    "threshold": 0.9,
     "timeout": 10000
   },
   "进入好友": {
@@ -664,17 +666,17 @@
     "post_delay": 1500,
     "recognition": "TemplateMatch",
     "roi": [
-      580,
-      300,
-      170,
-      130
+      592,
+      308,
+      118,
+      100
     ],
     "target": true,
     "template": [
       "t_friend.png"
     ],
-    "threshold": 0.8,
-    "timeout": 10000
+    "threshold": 0.9,
+    "timeout": 15000
   },
   "进入补给卡": {
     "action": "Click",
@@ -682,22 +684,22 @@
       "等待商城"
     ],
     "on_error": [
-      "完成补给"
+      "页面失败清理"
     ],
     "post_delay": 1500,
     "recognition": "TemplateMatch",
     "roi": [
-      40,
-      500,
-      190,
-      200
+      45,
+      505,
+      125,
+      175
     ],
     "target": true,
     "template": [
       "t_supply.png"
     ],
-    "threshold": 0.8,
-    "timeout": 12000
+    "threshold": 0.9,
+    "timeout": 15000
   },
   "退出应用": {
     "action": "StopApp",
@@ -714,6 +716,389 @@
     "target": [
       580,
       1442
+    ]
+  },
+  "等待主页2": {
+    "action": "DoNothing",
+    "next": [
+      "等待主页3"
+    ],
+    "on_error": [
+      "等待主页3"
+    ],
+    "recognition": "TemplateMatch",
+    "roi": [
+      45,
+      505,
+      125,
+      175
+    ],
+    "template": [
+      "t_supply.png"
+    ],
+    "threshold": 0.9,
+    "timeout": 18000
+  },
+  "等待主页3": {
+    "action": "DoNothing",
+    "next": [
+      "进入补给卡"
+    ],
+    "on_error": [
+      "页面失败清理"
+    ],
+    "recognition": "TemplateMatch",
+    "roi": [
+      30,
+      2380,
+      210,
+      110
+    ],
+    "template": [
+      "t_home.png"
+    ],
+    "threshold": 0.9,
+    "timeout": 18000
+  },
+  "检查已签到2": {
+    "action": "DoNothing",
+    "next": [
+      "检查已签到3"
+    ],
+    "on_error": [
+      "启动失败清理"
+    ],
+    "recognition": "TemplateMatch",
+    "roi": [
+      45,
+      505,
+      125,
+      175
+    ],
+    "template": [
+      "t_supply.png"
+    ],
+    "threshold": 0.9,
+    "timeout": 12000
+  },
+  "检查已签到3": {
+    "action": "DoNothing",
+    "next": [
+      "已签到完成"
+    ],
+    "on_error": [
+      "启动失败清理"
+    ],
+    "recognition": "TemplateMatch",
+    "roi": [
+      30,
+      2380,
+      210,
+      110
+    ],
+    "template": [
+      "t_home.png"
+    ],
+    "threshold": 0.9,
+    "timeout": 12000
+  },
+  "体力主页2": {
+    "action": "DoNothing",
+    "next": [
+      "体力主页3"
+    ],
+    "on_error": [
+      "体力主页3"
+    ],
+    "recognition": "TemplateMatch",
+    "roi": [
+      45,
+      505,
+      125,
+      175
+    ],
+    "template": [
+      "t_supply.png"
+    ],
+    "threshold": 0.9,
+    "timeout": 18000
+  },
+  "体力主页3": {
+    "action": "DoNothing",
+    "next": [
+      "进入好友"
+    ],
+    "on_error": [
+      "页面失败清理"
+    ],
+    "recognition": "TemplateMatch",
+    "roi": [
+      30,
+      2380,
+      210,
+      110
+    ],
+    "template": [
+      "t_home.png"
+    ],
+    "threshold": 0.9,
+    "timeout": 18000
+  },
+  "补给主页2": {
+    "action": "DoNothing",
+    "next": [
+      "补给主页3"
+    ],
+    "on_error": [
+      "补给主页3"
+    ],
+    "recognition": "TemplateMatch",
+    "roi": [
+      45,
+      505,
+      125,
+      175
+    ],
+    "template": [
+      "t_supply.png"
+    ],
+    "threshold": 0.9,
+    "timeout": 18000
+  },
+  "补给主页3": {
+    "action": "DoNothing",
+    "next": [
+      "进入补给卡"
+    ],
+    "on_error": [
+      "页面失败清理"
+    ],
+    "recognition": "TemplateMatch",
+    "roi": [
+      30,
+      2380,
+      210,
+      110
+    ],
+    "template": [
+      "t_home.png"
+    ],
+    "threshold": 0.9,
+    "timeout": 18000
+  },
+  "页面失败清理": {
+    "action": "StopApp",
+    "package": "com.nightfun.sensultra",
+    "recognition": "DirectHit",
+    "next": [
+      "终止任务"
+    ]
+  },
+  "重试启动": {
+    "action": "StartApp",
+    "package": "com.nightfun.sensultra",
+    "recognition": "DirectHit",
+    "next": [
+      "重试过场"
+    ]
+  },
+  "重试过场": {
+    "action": "DoNothing",
+    "recognition": "DirectHit",
+    "post_delay": 8000,
+    "next": [
+      "重试等待开屏"
+    ]
+  },
+  "重试等待开屏": {
+    "action": "Click",
+    "recognition": "TemplateMatch",
+    "roi": [
+      845,
+      135,
+      325,
+      120
+    ],
+    "template": [
+      "t_skip.png"
+    ],
+    "threshold": 0.9,
+    "timeout": 240000,
+    "target": true,
+    "post_delay": 600,
+    "next": [
+      "重试关闭公告"
+    ],
+    "on_error": [
+      "重试关闭公告"
+    ]
+  },
+  "重试关闭公告": {
+    "action": "Click",
+    "recognition": "TemplateMatch",
+    "roi": [
+      20,
+      405,
+      1115,
+      100
+    ],
+    "template": [
+      "t_notice.png"
+    ],
+    "threshold": 0.9,
+    "timeout": 40000,
+    "target": [
+      578,
+      1200
+    ],
+    "post_delay": 900,
+    "next": [
+      "重试确认公告"
+    ],
+    "on_error": [
+      "重试点击开始"
+    ]
+  },
+  "重试确认公告": {
+    "action": "DoNothing",
+    "recognition": "TemplateMatch",
+    "roi": [
+      20,
+      405,
+      1115,
+      100
+    ],
+    "template": [
+      "t_notice.png"
+    ],
+    "threshold": 0.9,
+    "timeout": 3000,
+    "inverse": true,
+    "next": [
+      "重试点击开始"
+    ],
+    "on_error": [
+      "重试再点空白"
+    ]
+  },
+  "重试再点空白": {
+    "action": "Click",
+    "recognition": "DirectHit",
+    "target": [
+      578,
+      1200
+    ],
+    "post_delay": 900,
+    "next": [
+      "重试确认公告"
+    ]
+  },
+  "重试点击开始": {
+    "action": "Click",
+    "recognition": "DirectHit",
+    "target": [
+      620,
+      2240
+    ],
+    "post_delay": 1500,
+    "timeout": 20000,
+    "next": [
+      "重试等待签到页"
+    ],
+    "on_error": [
+      "重试再点空白"
+    ]
+  },
+  "重试等待签到页": {
+    "action": "DoNothing",
+    "recognition": "TemplateMatch",
+    "roi": [
+      30,
+      108,
+      315,
+      115
+    ],
+    "template": [
+      "t_signin.png"
+    ],
+    "threshold": 0.9,
+    "timeout": 240000,
+    "next": [
+      "签到当天"
+    ],
+    "on_error": [
+      "重试检查已签到"
+    ]
+  },
+  "重试检查已签到": {
+    "action": "DoNothing",
+    "recognition": "TemplateMatch",
+    "roi": [
+      592,
+      308,
+      118,
+      100
+    ],
+    "template": [
+      "t_friend.png"
+    ],
+    "threshold": 0.9,
+    "timeout": 15000,
+    "next": [
+      "重试检查2"
+    ],
+    "on_error": [
+      "最终失败清理"
+    ]
+  },
+  "重试检查2": {
+    "action": "DoNothing",
+    "recognition": "TemplateMatch",
+    "roi": [
+      45,
+      505,
+      125,
+      175
+    ],
+    "template": [
+      "t_supply.png"
+    ],
+    "threshold": 0.9,
+    "timeout": 12000,
+    "next": [
+      "重试检查3"
+    ],
+    "on_error": [
+      "最终失败清理"
+    ]
+  },
+  "重试检查3": {
+    "action": "DoNothing",
+    "recognition": "TemplateMatch",
+    "roi": [
+      30,
+      2380,
+      210,
+      110
+    ],
+    "template": [
+      "t_home.png"
+    ],
+    "threshold": 0.9,
+    "timeout": 12000,
+    "next": [
+      "已签到完成"
+    ],
+    "on_error": [
+      "最终失败清理"
+    ]
+  },
+  "最终失败清理": {
+    "action": "StopApp",
+    "package": "com.nightfun.sensultra",
+    "recognition": "DirectHit",
+    "next": [
+      "终止任务"
     ]
   }
 }
