@@ -108,19 +108,9 @@ internal fun UpdateSection(
         horizontalArrangement = Arrangement.spacedBy(MaaDesignTokens.Spacing.xs),
     ) {
         UpdateRowLabel(stringResource(R.string.settings_update_source))
-        IconButton(
-            onClick = { mirrorInfoVisible = true },
-            modifier = Modifier.size(MaaDesignTokens.IconContainer.sm),
-        ) {
-            Icon(
-                imageVector = Icons.Outlined.Info,
-                contentDescription = stringResource(R.string.settings_update_mirror_about),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.size(MaaDesignTokens.IconSize.sm),
-            )
-        }
         Spacer(Modifier.weight(1f))
-        UpdateSource.entries.forEach { source ->
+        // Mirror酱渠道暂时下线，只展示 GitHub 源
+        listOf(UpdateSource.GITHUB).forEach { source ->
             MaaChoiceChip(
                 label = source.updateSourceLabel(),
                 selected = update.updateSource == source,

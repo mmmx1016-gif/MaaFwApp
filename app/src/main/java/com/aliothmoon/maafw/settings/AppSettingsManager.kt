@@ -203,7 +203,8 @@ class AppSettingsManager(private val context: Context) : AppSettingsGateway {
     private val _updateChannel = MutableStateFlow(parseUpdateChannel(defaults.updateChannel))
     override val updateChannel: StateFlow<UpdateChannel> = _updateChannel.asStateFlow()
 
-    private val _updateSource = MutableStateFlow(parseUpdateSource(defaults.updateSource))
+    // Mirror酱渠道暂时下线：只保留 GitHub 源，旧安装里存的 MIRRORCHYAN 也强制忽略
+    private val _updateSource = MutableStateFlow(UpdateSource.GITHUB)
     override val updateSource: StateFlow<UpdateSource> = _updateSource.asStateFlow()
 
     private val _pipOnHome = MutableStateFlow(defaults.pipOnHome.toBoolean())
@@ -246,7 +247,7 @@ class AppSettingsManager(private val context: Context) : AppSettingsGateway {
                 _autoCheckUpdate.value = s.autoCheckUpdate.toBoolean()
                 _autoDownloadUpdate.value = s.autoDownloadUpdate.toBoolean()
                 _updateChannel.value = parseUpdateChannel(s.updateChannel)
-                _updateSource.value = parseUpdateSource(s.updateSource)
+                _updateSource.value = UpdateSource.GITHUB
                 _pipOnHome.value = s.pipOnHome.toBoolean()
                 _mirrorchyanCdk.value = s.mirrorchyanCdk
                 _scheduleAppBlacklist.value = parsePackageList(s.scheduleAppBlacklist)
