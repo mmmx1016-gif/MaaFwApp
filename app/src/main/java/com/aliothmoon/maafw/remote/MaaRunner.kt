@@ -143,16 +143,23 @@ class MaaRunner(
      *
      * 缩放后 ROI 仍按原图坐标算，会整片越界；这里把短边目标置 0 表示不缩放，并回读返回值确认真的设上了
      */
-    private fun applyScreenshotScaleOption(lib: MaaFrameworkLibrary, ctrl: Pointer?) {
+    private fun applyScreenshotScaleOption(
+        lib: MaaFrameworkLibrary,
+        ctrl: Pointer?,
+        payload: RunPlanPayload,
+    ) {
+        // 短边目标必须给一个合法尺寸：置 0 会被判 Invalid image target size，截图后处理整条失败。
+        // 取 PI 屏幕尺寸的短边，等价于「按原图尺寸输出」，既不缩放也不会被判非法
+        val shortSide = minOf(payload.screenWidth, payload.screenHeight).takeIf { it > 0 } ?: return
         runCatching {
-            val zero = Memory(4).apply { setInt(0, 0) }
+            val value = Memory(4).apply { setInt(0, shortSide) }
             val ok = lib.MaaControllerSetOption(
                 ctrl,
                 CTRL_OPTION_SCREENSHOT_TARGET_SHORT_SIDE,
-                zero,
+                value,
                 4,
             )
-            Ln.i("screenshot short side option set, result=$ok")
+            Ln.i("screenshot short side option set to $shortSide, result=$ok")
         }.onFailure { Ln.w("screenshot short side option failed: ${it.message}") }
     }
 
@@ -486,7 +493,7 @@ class MaaRunner(
                 ?: return PrepareFailure.of(PrepareFailureCode.CONTROLLER_CREATE, "MaaAndroidNativeControllerCreate failed: $config")
             lib.MaaControllerAddSink(ctrl, eventSink, null)
             // 关掉截图缩放：框架默认把截图短边压到 720，坐标/ROI 仍按原图算，ROI 会整片越界
-            applyScreenshotScaleOption(lib, ctrl)
+            applyScreenshotScaleOption(lib, ctrl, payload)
             val ctrlId = lib.MaaControllerPostConnection(ctrl)
             if (ctrlId == INVALID_ID || lib.MaaControllerWait(
                     ctrl,
@@ -497,7 +504,7 @@ class MaaRunner(
                 return PrepareFailure.of(PrepareFailureCode.CONTROLLER_CONNECT, "controller connection failed")
             }
             // 连接后再设一次：部分 Option 只在 ControllerAgent 建成后生效，前后各设一次最稳
-            applyScreenshotScaleOption(lib, ctrl)
+            applyScreenshotScaleOption(lib, ctrl, payload)
             // Tasker 手里是旧 controller 的裸指针，跟着一起退
             retired = RetiredHandles(controller, takeTasker())
             controller = ctrl
