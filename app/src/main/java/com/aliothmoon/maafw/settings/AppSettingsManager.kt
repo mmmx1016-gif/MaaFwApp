@@ -484,8 +484,14 @@ class AppSettingsManager(private val context: Context) : AppSettingsGateway {
     private fun parseOverlayMode(raw: String): OverlayControlMode =
         runCatching { OverlayControlMode.valueOf(raw) }.getOrDefault(OverlayControlMode.FLOAT_BALL)
 
+    /**
+     * 柔光玻璃（HYPER_OS4）已下线：旧配置里存着这个名字的一律落在 Semi Design，
+     * 不给它再回升的机会——用户是明确说这套不好看要删的
+     */
     private fun parseThemeStyle(raw: String): ThemeStyle =
-        runCatching { ThemeStyle.valueOf(raw) }.getOrDefault(ThemeStyle.DEFAULT)
+        runCatching { ThemeStyle.valueOf(raw) }
+            .getOrDefault(ThemeStyle.DEFAULT)
+            .let { if (it == ThemeStyle.HYPER_OS4) ThemeStyle.SEMI_DESIGN else it }
 
     private fun parseLiveBackend(raw: String): LiveBackend? =
         raw.takeIf(String::isNotEmpty)?.let { runCatching { LiveBackend.valueOf(it) }.getOrNull() }

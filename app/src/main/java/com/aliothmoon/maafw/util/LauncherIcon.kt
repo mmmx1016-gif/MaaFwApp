@@ -3,6 +3,7 @@ package com.aliothmoon.maafw.util
 import android.content.ComponentName
 import android.content.Context
 import android.content.pm.PackageManager
+import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import com.aliothmoon.maafw.R
 
@@ -10,10 +11,20 @@ import com.aliothmoon.maafw.R
  * 桌面图标款式的开关。三个 alias 同指 MainActivity，靠组件的 enable/disable 决定桌面上挂哪个，
  * 只改 icon + label，不动任何进程/任务逻辑。
  */
-enum class LauncherIconStyle(val component: String, @param:StringRes val label: Int) {
+enum class LauncherIconStyle(
+    val component: String,
+    @param:StringRes val label: Int,
+    /** 预览用的图标资源；默认款用 profile 图标，这里给 null 由 UI 取应用自身图标 */
+    @param:DrawableRes val preview: Int? = null,
+) {
     DEFAULT("com.aliothmoon.maafw.launcher.IconDefault", R.string.settings_app_icon_default),
-    MONO_LIGHT("com.aliothmoon.maafw.launcher.IconMonoLight", R.string.settings_app_icon_mono_light),
-    MONO_DARK("com.aliothmoon.maafw.launcher.IconMonoDark", R.string.settings_app_icon_mono_dark),
+    PIXEL_25002("com.aliothmoon.maafw.launcher.IconPixel25002", R.string.settings_app_icon_pixel_1, R.drawable.ic_pixel_25002),
+    PIXEL_25003("com.aliothmoon.maafw.launcher.IconPixel25003", R.string.settings_app_icon_pixel_2, R.drawable.ic_pixel_25003),
+    PIXEL_25004("com.aliothmoon.maafw.launcher.IconPixel25004", R.string.settings_app_icon_pixel_3, R.drawable.ic_pixel_25004),
+    PIXEL_25005("com.aliothmoon.maafw.launcher.IconPixel25005", R.string.settings_app_icon_pixel_4, R.drawable.ic_pixel_25005),
+    PIXEL_25006("com.aliothmoon.maafw.launcher.IconPixel25006", R.string.settings_app_icon_pixel_5, R.drawable.ic_pixel_25006),
+    PIXEL_25007("com.aliothmoon.maafw.launcher.IconPixel25007", R.string.settings_app_icon_pixel_6, R.drawable.ic_pixel_25007),
+    PIXEL_25008("com.aliothmoon.maafw.launcher.IconPixel25008", R.string.settings_app_icon_pixel_7, R.drawable.ic_pixel_25008),
 }
 
 object LauncherIcon {

@@ -96,12 +96,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".launcher.IconMonoLight"
+            android:name=".launcher.IconPixel25002"
             android:targetActivity=".MainActivity"
             android:exported="true"
             android:enabled="false"
-            android:icon="@mipmap/ic_launcher_mono_light"
-            android:roundIcon="@mipmap/ic_launcher_mono_light"
+            android:icon="@drawable/ic_pixel_25002"
+            android:roundIcon="@drawable/ic_pixel_25002"
             android:label="${appLabel}">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -110,12 +110,82 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".launcher.IconMonoDark"
+            android:name=".launcher.IconPixel25003"
             android:targetActivity=".MainActivity"
             android:exported="true"
             android:enabled="false"
-            android:icon="@mipmap/ic_launcher_mono_dark"
-            android:roundIcon="@mipmap/ic_launcher_mono_dark"
+            android:icon="@drawable/ic_pixel_25003"
+            android:roundIcon="@drawable/ic_pixel_25003"
+            android:label="${appLabel}">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".launcher.IconPixel25004"
+            android:targetActivity=".MainActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@drawable/ic_pixel_25004"
+            android:roundIcon="@drawable/ic_pixel_25004"
+            android:label="${appLabel}">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".launcher.IconPixel25005"
+            android:targetActivity=".MainActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@drawable/ic_pixel_25005"
+            android:roundIcon="@drawable/ic_pixel_25005"
+            android:label="${appLabel}">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".launcher.IconPixel25006"
+            android:targetActivity=".MainActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@drawable/ic_pixel_25006"
+            android:roundIcon="@drawable/ic_pixel_25006"
+            android:label="${appLabel}">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".launcher.IconPixel25007"
+            android:targetActivity=".MainActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@drawable/ic_pixel_25007"
+            android:roundIcon="@drawable/ic_pixel_25007"
+            android:label="${appLabel}">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".launcher.IconPixel25008"
+            android:targetActivity=".MainActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:icon="@drawable/ic_pixel_25008"
+            android:roundIcon="@drawable/ic_pixel_25008"
             android:label="${appLabel}">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

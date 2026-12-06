@@ -44,7 +44,10 @@ sealed interface PiInstallState {
  *
  * 调用方须先等到 [PiInstallState.Ready] 再去 `ProjectRepository.reload()`
  */
-class PiInstallCoordinator(private val installer: PiInstaller) {
+class PiInstallCoordinator(
+    private val installer: PiInstaller,
+    private val hotUpdate: PiHotUpdate,
+) {
 
     private val _state = MutableStateFlow<PiInstallState>(PiInstallState.NotChecked)
     val state: StateFlow<PiInstallState> = _state.asStateFlow()
@@ -78,9 +81,12 @@ class PiInstallCoordinator(private val installer: PiInstaller) {
                     }
                 }
                 // 段名与 StartupBenchmark.PI_UNPACK_SECTION 是一对，改一处要改两处
-                trace(PI_UNPACK_TRACE) {
+                val dir = trace(PI_UNPACK_TRACE) {
                     if (force) installer.reinstall(onProgress) else installer.ensureInstalled(onProgress)
                 }
+                // 包内 PI 铺好后再套热更补丁；补丁失败不影响这一轮（用包内那份继续跑）
+                runCatching { hotUpdate.apply(dir) }
+                    .onFailure { Timber.w(it, "PI hot update skipped") }
             }
             _state.value = PiInstallState.Ready
             PiUnpackGeneration.bump()

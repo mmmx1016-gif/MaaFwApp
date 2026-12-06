@@ -41,6 +41,21 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.core.graphics.drawable.toBitmap
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Box
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -212,7 +227,6 @@ private fun DisplaySection(
             val styles = listOf(
                 ThemeStyle.DEFAULT to stringResource(R.string.settings_theme_style_default),
                 ThemeStyle.SEMI_DESIGN to stringResource(R.string.settings_theme_style_semi),
-                ThemeStyle.HYPER_OS4 to stringResource(R.string.settings_theme_style_hyper),
                 ThemeStyle.FLAT to stringResource(R.string.settings_theme_style_flat),
             )
             MaaSettingRow(
@@ -254,8 +268,7 @@ private fun DisplaySection(
             title = stringResource(R.string.settings_app_icon),
             icon = MaaIcons.Palette,
             footer = {
-                MaaSingleChoiceFlow(
-                    options = LauncherIconStyle.entries.map { it to stringResource(it.label) },
+                AppIconChoice(
                     selected = iconStyle,
                     onSelect = { style ->
                         iconStyle = style
@@ -834,4 +847,66 @@ private fun UiScaleSetting(stored: Int, onCommit: (Int) -> Unit) {
             }
         },
     )
+}
+
+/** 图标是给人挑的，光看名字认不出，直接铺一排缩略图 */
+@Composable
+private fun AppIconChoice(selected: LauncherIconStyle, onSelect: (LauncherIconStyle) -> Unit) {
+    val context = LocalContext.current
+    val appIcon = remember(context) {
+        runCatching {
+            context.packageManager.getApplicationIcon(context.packageName)
+                .toBitmap(96, 96)
+                .asImageBitmap()
+        }.getOrNull()
+    }
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(MaaDesignTokens.Spacing.md),
+    ) {
+        LauncherIconStyle.entries.forEach { style ->
+            val isSelected = style == selected
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                val shape = RoundedCornerShape(14.dp)
+                Box(
+                    modifier = Modifier
+                        .size(58.dp)
+                        .clip(shape)
+                        .background(MaterialTheme.colorScheme.surfaceContainerLow)
+                        .border(
+                            width = if (isSelected) 2.dp else 1.dp,
+                            color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
+                            shape = shape,
+                        )
+                        .maaClickable { onSelect(style) }
+                        .padding(8.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    val preview = style.preview
+                    when {
+                        preview != null -> Image(
+                            painter = painterResource(preview),
+                            contentDescription = stringResource(style.label),
+                            modifier = Modifier.fillMaxSize(),
+                            contentScale = ContentScale.Fit,
+                        )
+                        appIcon != null -> Image(
+                            bitmap = appIcon,
+                            contentDescription = stringResource(style.label),
+                            modifier = Modifier.fillMaxSize(),
+                            contentScale = ContentScale.Fit,
+                        )
+                    }
+                }
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    text = stringResource(style.label),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
 }

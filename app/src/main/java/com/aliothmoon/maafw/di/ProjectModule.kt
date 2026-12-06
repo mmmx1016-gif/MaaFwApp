@@ -5,6 +5,7 @@ import com.aliothmoon.maafw.project.AssetPiPackage
 import com.aliothmoon.maafw.project.DefaultProjectRepository
 import com.aliothmoon.maafw.project.DescriptionFetcher
 import com.aliothmoon.maafw.project.InstalledProjectSource
+import com.aliothmoon.maafw.project.PiHotUpdate
 import com.aliothmoon.maafw.project.PiInstallCoordinator
 import com.aliothmoon.maafw.project.PiInstaller
 import com.aliothmoon.maafw.project.ProjectLoader
@@ -23,7 +24,8 @@ val projectModule = module {
             logInclude = BuildConfig.MAFW_PI_LOG_INCLUDE.toList(),
         )
     }
-    single { PiInstallCoordinator(get()) }
+    single { PiHotUpdate(get(), androidContext()) }
+    single { PiInstallCoordinator(get(), get()) }
     single<ProjectSource> { InstalledProjectSource(get()) }
     single { ProjectLoader(get()) }
     single<ProjectRepository> { DefaultProjectRepository(get()) }
