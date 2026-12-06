@@ -7,20 +7,12 @@
     "on_error": [
       "体力完成"
     ],
-    "post_delay": 1200,
-    "recognition": "TemplateMatch",
-    "roi": [
-      600,
-      2180,
-      400,
-      170
-    ],
-    "target": true,
-    "template": [
-      "t_claimall.png"
-    ],
-    "threshold": 0.8,
-    "timeout": 10000
+    "post_delay": 1500,
+    "recognition": "DirectHit",
+    "target": [
+      725,
+      2280
+    ]
   },
   "体力关闭公告": {
     "action": "Click",
@@ -175,7 +167,7 @@
       0,
       400,
       1156,
-      260
+      250
     ],
     "target": [
       578,
@@ -226,23 +218,26 @@
     "action": "DoNothing",
     "recognition": "DirectHit"
   },
-  "检查补给卡": {
+  "已签到完成": {
     "action": "DoNothing",
+    "recognition": "DirectHit"
+  },
+  "检查已签到": {
     "next": [
-      "完成补给"
+      "已签到完成"
     ],
     "on_error": [
-      "领取补给卡"
+      "启动失败清理"
     ],
     "recognition": "TemplateMatch",
     "roi": [
-      380,
-      1320,
-      360,
-      220
+      40,
+      300,
+      160,
+      120
     ],
     "template": [
-      "t_claim.png"
+      "t_home.png"
     ],
     "threshold": 0.8,
     "timeout": 8000
@@ -256,18 +251,11 @@
       "再点空白"
     ],
     "post_delay": 1500,
-    "recognition": "TemplateMatch",
-    "roi": [
-      200,
-      2150,
-      780,
-      180
+    "recognition": "DirectHit",
+    "target": [
+      620,
+      2240
     ],
-    "target": true,
-    "template": [
-      "t_tapstart.png"
-    ],
-    "threshold": 0.8,
     "timeout": 12000
   },
   "确认公告关闭": {
@@ -284,7 +272,7 @@
       0,
       400,
       1156,
-      260
+      250
     ],
     "template": [
       "t_notice.png"
@@ -302,10 +290,10 @@
     ],
     "recognition": "TemplateMatch",
     "roi": [
-      990,
-      320,
-      166,
-      200
+      40,
+      300,
+      160,
+      120
     ],
     "template": [
       "t_home.png"
@@ -316,17 +304,17 @@
   "等待商城": {
     "action": "DoNothing",
     "next": [
-      "检查补给卡"
+      "领取补给卡"
     ],
     "on_error": [
-      "检查补给卡"
+      "领取补给卡"
     ],
     "recognition": "TemplateMatch",
     "roi": [
       0,
-      100,
-      320,
-      220
+      150,
+      340,
+      200
     ],
     "template": [
       "t_shop.png"
@@ -344,10 +332,10 @@
     ],
     "recognition": "TemplateMatch",
     "roi": [
-      0,
-      100,
-      340,
-      180
+      20,
+      120,
+      260,
+      130
     ],
     "template": [
       "t_friends_title.png"
@@ -366,10 +354,10 @@
     "post_delay": 600,
     "recognition": "TemplateMatch",
     "roi": [
-      700,
+      680,
       80,
-      456,
-      220
+      470,
+      240
     ],
     "target": true,
     "template": [
@@ -384,13 +372,13 @@
       "签到当天"
     ],
     "on_error": [
-      "启动失败清理"
+      "检查已签到"
     ],
     "recognition": "TemplateMatch",
     "roi": [
       0,
       60,
-      560,
+      520,
       240
     ],
     "template": [
@@ -407,8 +395,8 @@
     "post_delay": 1500,
     "recognition": "DirectHit",
     "target": [
-      155,
-      796
+      137,
+      786
     ]
   },
   "签到累计15": {
@@ -422,10 +410,10 @@
     "post_delay": 800,
     "recognition": "TemplateMatch",
     "roi": [
-      640,
+      647,
       2190,
-      160,
-      160
+      110,
+      110
     ],
     "target": true,
     "template": [
@@ -445,10 +433,10 @@
     "post_delay": 800,
     "recognition": "TemplateMatch",
     "roi": [
-      860,
+      873,
       2190,
-      160,
-      160
+      110,
+      110
     ],
     "target": true,
     "template": [
@@ -468,10 +456,10 @@
     "post_delay": 800,
     "recognition": "TemplateMatch",
     "roi": [
-      390,
+      420,
       2190,
-      160,
-      160
+      110,
+      110
     ],
     "target": true,
     "template": [
@@ -630,10 +618,10 @@
     "post_delay": 1200,
     "recognition": "TemplateMatch",
     "roi": [
-      0,
-      2320,
-      260,
-      190
+      10,
+      2340,
+      180,
+      160
     ],
     "target": true,
     "template": [
@@ -677,9 +665,9 @@
     "recognition": "TemplateMatch",
     "roi": [
       580,
-      260,
-      200,
-      200
+      300,
+      170,
+      130
     ],
     "target": true,
     "template": [
@@ -699,10 +687,10 @@
     "post_delay": 1500,
     "recognition": "TemplateMatch",
     "roi": [
-      0,
-      450,
-      240,
-      300
+      40,
+      500,
+      190,
+      200
     ],
     "target": true,
     "template": [
@@ -724,8 +712,8 @@
     "post_delay": 1200,
     "recognition": "DirectHit",
     "target": [
-      540,
-      1425
+      580,
+      1442
     ]
   }
 }
