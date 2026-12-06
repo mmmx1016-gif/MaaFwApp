@@ -62,6 +62,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import com.aliothmoon.maafw.theme.MaaIcons
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -467,6 +468,21 @@ fun AppRoot(
             }
             scheduleLifecycleOwner.lifecycle.addObserver(observer)
             onDispose { scheduleLifecycleOwner.lifecycle.removeObserver(observer) }
+        }
+
+        val announcementError by settingsViewModel.announcementError.collectAsStateWithLifecycle()
+        if (announcementError) {
+            AlertDialog(
+                onDismissRequest = { settingsViewModel.onIntent(SettingsIntent.ClearAnnouncementError) },
+                confirmButton = {
+                    TextButton(onClick = { settingsViewModel.onIntent(SettingsIntent.ClearAnnouncementError) }) {
+                        Text(stringResource(R.string.dialog_confirm))
+                    }
+                },
+                icon = { Icon(MaaIcons.Announcement, contentDescription = null) },
+                title = { Text(stringResource(R.string.announcement_fetch_failed_title)) },
+                text = { Text(stringResource(R.string.announcement_fetch_failed_body)) },
+            )
         }
 
         val announcement by settingsViewModel.announcement.collectAsStateWithLifecycle()

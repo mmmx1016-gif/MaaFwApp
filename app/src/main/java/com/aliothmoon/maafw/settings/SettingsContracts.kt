@@ -115,6 +115,8 @@ sealed interface SettingsIntent {
     /** 手动「查看公告」：不看已读记录，永远拉最新那条 */
     data object ViewAnnouncement : SettingsIntent
 
+    data object ClearAnnouncementError : SettingsIntent
+
     data object DismissAnnouncement : SettingsIntent
     data object DismissUpdateError : SettingsIntent
 }

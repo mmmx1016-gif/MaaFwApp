@@ -204,6 +204,8 @@
     <string name="settings_update_channel_beta">公测版</string>
     <string name="settings_update_check">检查更新</string>
     <string name="home_view_announcement">查看公告</string>
+    <string name="announcement_fetch_failed_title">没拉到公告</string>
+    <string name="announcement_fetch_failed_body">公告是从 GitHub 上的 announcement.json 拉的，当前几个镜像都连不上（网络或运营商拦截）。换 Wi-Fi / 流量再点一次；仍不行就是域名被拦，我改用 Release 附件下发。</string>
     <string name="settings_update_checking">检查中…</string>
     <string name="settings_update_download">下载更新</string>
     <string name="settings_update_up_to_date">当前已是最新版本</string>

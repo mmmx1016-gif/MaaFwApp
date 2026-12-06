@@ -150,8 +150,9 @@
     "template": [
       "t_skip.png"
     ],
-    "threshold": 0.9,
-    "timeout": 240000
+    "threshold": 0.82,
+    "timeout": 240000,
+    "method": 5
   },
   "关闭公告": {
     "action": "Click",
@@ -351,7 +352,7 @@
       "关闭公告"
     ],
     "on_error": [
-      "关闭公告"
+      "开屏补点"
     ],
     "post_delay": 600,
     "recognition": "TemplateMatch",
@@ -365,8 +366,9 @@
     "template": [
       "t_skip.png"
     ],
-    "threshold": 0.9,
-    "timeout": 240000
+    "threshold": 0.82,
+    "timeout": 240000,
+    "method": 5
   },
   "等待签到页": {
     "action": "DoNothing",
@@ -606,8 +608,9 @@
     "template": [
       "t_skip.png"
     ],
-    "threshold": 0.9,
-    "timeout": 240000
+    "threshold": 0.82,
+    "timeout": 240000,
+    "method": 5
   },
   "返回主页": {
     "action": "Click",
@@ -922,7 +925,7 @@
     "template": [
       "t_skip.png"
     ],
-    "threshold": 0.9,
+    "threshold": 0.82,
     "timeout": 240000,
     "target": true,
     "post_delay": 600,
@@ -931,7 +934,8 @@
     ],
     "on_error": [
       "重试关闭公告"
-    ]
+    ],
+    "method": 5
   },
   "重试关闭公告": {
     "action": "Click",
@@ -1099,6 +1103,42 @@
     "recognition": "DirectHit",
     "next": [
       "终止任务"
+    ]
+  },
+  "开屏补点": {
+    "action": "Click",
+    "recognition": "DirectHit",
+    "target": [
+      930,
+      190
+    ],
+    "post_delay": 1200,
+    "next": [
+      "等待开屏2"
+    ]
+  },
+  "等待开屏2": {
+    "action": "Click",
+    "recognition": "TemplateMatch",
+    "roi": [
+      845,
+      135,
+      325,
+      120
+    ],
+    "template": [
+      "t_skip.png"
+    ],
+    "threshold": 0.82,
+    "method": 5,
+    "timeout": 90000,
+    "target": true,
+    "post_delay": 600,
+    "next": [
+      "关闭公告"
+    ],
+    "on_error": [
+      "关闭公告"
     ]
   }
 }

@@ -90,6 +90,10 @@ class SettingsViewModel(
     /** 仓库 announcement.json 里的公告；null 表示没有要弹的 */
     val announcement: StateFlow<Announcement?> = _announcement.asStateFlow()
 
+    /** 手动拉公告失败：拉不到不能一声不吭，得让用户知道是网络问题而不是按钮坏了 */
+    private val _announcementError = MutableStateFlow(false)
+    val announcementError: StateFlow<Boolean> = _announcementError.asStateFlow()
+
     init {
         viewModelScope.launch {
             appSettings.loaded.first { it }
@@ -213,8 +217,11 @@ class SettingsViewModel(
             SettingsIntent.DismissUpdateError -> updateOperation.update { it.copy(errorPrompt = null) }
             SettingsIntent.ViewAnnouncement -> viewModelScope.launch {
                 _announcement.value = null
-                _announcement.value = announcementService.fetch(ignoreSeen = true)
+                _announcementError.value = false
+                val latest = announcementService.fetch(ignoreSeen = true)
+                if (latest == null) _announcementError.value = true else _announcement.value = latest
             }
+            SettingsIntent.ClearAnnouncementError -> _announcementError.value = false
             SettingsIntent.CheckAnnouncement -> viewModelScope.launch {
                 if (_announcement.value == null) {
                     _announcement.value = announcementService.fetch()

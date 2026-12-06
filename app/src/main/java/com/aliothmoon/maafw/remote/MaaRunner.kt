@@ -413,6 +413,16 @@ class MaaRunner(
             val ctrl = lib.MaaAndroidNativeControllerCreate(config)
                 ?: return PrepareFailure.of(PrepareFailureCode.CONTROLLER_CREATE, "MaaAndroidNativeControllerCreate failed: $config")
             lib.MaaControllerAddSink(ctrl, eventSink, null)
+            // 关掉截图缩放：框架默认把截图短边压到 720，坐标/ROI 仍按原图算，ROI 会整片越界
+            runCatching {
+                val zero = Memory(4).apply { setInt(0, 0) }
+                lib.MaaControllerSetOption(
+                    ctrl,
+                    CTRL_OPTION_SCREENSHOT_TARGET_SHORT_SIDE,
+                    zero,
+                    4,
+                )
+            }.onFailure { Ln.w("screenshot short side option failed: ${it.message}") }
             val ctrlId = lib.MaaControllerPostConnection(ctrl)
             if (ctrlId == INVALID_ID || lib.MaaControllerWait(
                     ctrl,
@@ -743,6 +753,9 @@ class MaaRunner(
     }
 
     private companion object {
+        /** MaaCtrlOption_ScreenshotTargetShortSide；置 0 表示不缩放，认图与坐标同在原始分辨率 */
+        const val CTRL_OPTION_SCREENSHOT_TARGET_SHORT_SIDE = 2
+
         /** MaaInvalidId */
         const val INVALID_ID = 0L
         const val BRIDGE_LIBRARY_NAME = "libbridge.so"

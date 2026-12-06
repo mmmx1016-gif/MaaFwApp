@@ -85,9 +85,17 @@ class AnnouncementService(
     }
 
     private companion object {
+        // 国内网络对 raw 与主 CDN 各有拦法，按可用性依次退：jsDelivr 三个节点 → raw → 两个 GitHub 加速代理
+        const val PATH = "/gh/mmmx1016-gif/MaaFwApp@main/announcement.json"
+        const val RAW = "https://raw.githubusercontent.com/mmmx1016-gif/MaaFwApp/main/announcement.json"
         val URLS = listOf(
-            "https://cdn.jsdelivr.net/gh/mmmx1016-gif/MaaFwApp@main/announcement.json",
-            "https://raw.githubusercontent.com/mmmx1016-gif/MaaFwApp/main/announcement.json",
+            "https://cdn.jsdelivr.net$PATH",
+            "https://fastly.jsdelivr.net$PATH",
+            "https://gcore.jsdelivr.net$PATH",
+            "https://testingcf.jsdelivr.net$PATH",
+            RAW,
+            "https://ghfast.top/$RAW",
+            "https://gh-proxy.com/$RAW",
         )
         const val KEY_SEEN_ID = "seen_id"
     }

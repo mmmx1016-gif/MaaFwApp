@@ -211,6 +211,8 @@
     <string name="settings_update_channel_beta">Beta</string>
     <string name="settings_update_check">Check for updates</string>
     <string name="home_view_announcement">View announcement</string>
+    <string name="announcement_fetch_failed_title">Could not load announcement</string>
+    <string name="announcement_fetch_failed_body">The announcement is fetched from announcement.json on GitHub and none of the mirrors are reachable right now. Try another network; if it still fails, the domain is blocked and I will switch to Release assets.</string>
     <string name="settings_update_checking">Checking…</string>
     <string name="settings_update_download">Download update</string>
     <string name="settings_update_up_to_date">You are up to date</string>
