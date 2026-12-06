@@ -205,7 +205,9 @@ private fun Map<*, *>.toResolutionPreset(): ResolutionPresetSpec {
     val width = int("width")
     val height = int("height")
     val dpi = int("dpi")
-    require(width > height) { "display.presets[] must be landscape, got ${width}x$height" }
+    // Fork: upstream only accepted landscape presets. Portrait games such as SensΩltra need
+    // width < height; the numbers are used as-is for the virtual display and touch space.
+    require(width != height) { "display.presets[] must not be square, got ${width}x$height" }
     require(dpi in PRESET_DPI_RANGE) { "display.presets[].dpi must be within $PRESET_DPI_RANGE, got $dpi" }
     val label = text("label") ?: "${height}P"
     // The label is one field of a pipe separated BuildConfig string literal

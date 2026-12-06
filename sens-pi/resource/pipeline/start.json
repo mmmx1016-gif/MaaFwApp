@@ -1,0 +1,15 @@
+{
+  "启动超感穿梭": {
+    "recognition": "DirectHit",
+    "action": "StartApp",
+    "package": "com.nightfun.sensultra",
+    "next": ["保持显示"],
+    "on_error": ["保持显示"]
+  },
+  "保持显示": {
+    "recognition": "DirectHit",
+    "action": "DoNothing",
+    "post_delay": 3000,
+    "next": ["保持显示"]
+  }
+}

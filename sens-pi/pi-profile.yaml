@@ -1,0 +1,27 @@
+assets: .
+
+include:
+  - interface.json
+  - resource/**
+  - tasks/**
+  - icons/**
+
+exclude: []
+
+logs:
+  include:
+    - debug/**/*.log
+
+# 后台虚拟屏：竖屏档位（本 fork 放开了上游「只收横屏」的构建期校验）
+display:
+  foreground: true
+  presets:
+    - label: 原机竖屏 1156x2510
+      width: 1156
+      height: 2510
+      dpi: 480
+
+app:
+  id: sens
+  label: MaaSens
+  icon: ./icons/25002.png

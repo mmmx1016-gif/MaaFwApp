@@ -62,7 +62,10 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
             android.defaultConfig {
                 applicationId = maafwApplicationId()
                 targetSdk = TARGET_SDK
-                versionCode = gitVersionCode()
+                // 允许用 local.properties 的 build.versionCode 顶掉 git 提交计数：
+                // PI 解包标记按 versionCode 比较，浅克隆下计数恒为 1，升级后不会重解资源
+                val pinnedVersionCode = textSetting("build.versionCode", "BUILD_VERSION_CODE")?.toIntOrNull()
+                versionCode = pinnedVersionCode ?: gitVersionCode()
                 val pinnedVersionName = textSetting("build.versionName", "BUILD_VERSION_NAME")
                 versionName = pinnedVersionName ?: gitVersionName()
 
@@ -254,6 +257,51 @@ private fun Project.configureProfileIcon(icon: java.io.File) {
         description = "Copy the profile launcher icon into the generated resources"
         from(icon) { rename { "$PROFILE_ICON_NAME.$extension" } }
         into(profileResDir.map { it.dir("mipmap-xxxhdpi") })
+    }
+    val syncProfileForeground = tasks.register<Copy>("syncProfileForeground") {
+        group = "build"
+        description = "Copy the profile icon as the adaptive foreground bitmap"
+        from(icon) { rename { "${PROFILE_ICON_NAME}_fg.$extension" } }
+        into(profileResDir.map { it.dir("mipmap-xxxhdpi") })
+    }
+    // 透明底自适应图标：背景层透明，只留角色，避免启动器给旧版位图套白底
+    val writeProfileAdaptive = tasks.register("writeProfileAdaptive") {
+        group = "build"
+        description = "Write a transparent-background adaptive icon for the profile icon"
+        val adaptiveOut = profileResDir.map { it.file("mipmap-anydpi-v26/$PROFILE_ICON_NAME.xml") }
+        val foregroundOut = profileResDir.map { it.file("drawable/ic_profile_foreground.xml") }
+        outputs.files(adaptiveOut, foregroundOut)
+        doLast {
+            adaptiveOut.get().asFile.apply {
+                parentFile.mkdirs()
+                writeText(
+                    """
+                    <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+                        <background android:drawable="@android:color/transparent" />
+                        <foreground android:drawable="@drawable/ic_profile_foreground" />
+                    </adaptive-icon>
+                    """.trimIndent() + "\n",
+                )
+            }
+            foregroundOut.get().asFile.apply {
+                parentFile.mkdirs()
+                writeText(
+                    """
+                    <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+                        <item
+                            android:bottom="18dp"
+                            android:left="18dp"
+                            android:right="18dp"
+                            android:top="18dp">
+                            <bitmap
+                                android:gravity="fill"
+                                android:src="@mipmap/$PROFILE_ICON_NAME" />
+                        </item>
+                    </layer-list>
+                    """.trimIndent() + "\n",
+                )
+            }
+        }
     }
     val writeProfileSplash = tasks.register("writeProfileSplash") {
         group = "build"

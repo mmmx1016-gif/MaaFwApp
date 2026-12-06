@@ -1,0 +1,462 @@
+{
+  "interface_version": 2,
+  "name": "MaaSens",
+  "label": "MaaSens",
+  "version": "0.2.2",
+  "description": "《超感穿梭》日常自动化：启动游戏、每日签到、领取补给卡、好友一键领取体力、退出应用，五个功能各自独立成任务。",
+  "contact": "",
+  "license": "",
+  "controller": [
+    {
+      "name": "Android",
+      "type": "Adb"
+    }
+  ],
+  "resource": [
+    {
+      "name": "默认",
+      "path": [
+        "resource"
+      ]
+    }
+  ],
+  "task": [
+    {
+      "name": "启动超感穿梭",
+      "entry": "启动超感穿梭",
+      "description": "拉起游戏并走到签到页（自动跳过开屏、关闭公告）；若没有签到弹窗则停在主界面",
+      "group": [
+        "基础"
+      ]
+    },
+    {
+      "name": "每日签到",
+      "entry": "启动超感穿梭",
+      "description": "只做签到：当天格 + 7/15/25 累计奖励，领完返回主页",
+      "option": [
+        "签到日"
+      ],
+      "group": [
+        "日常"
+      ]
+    },
+    {
+      "name": "领取补给卡",
+      "entry": "补给启动",
+      "description": "从主页进入补给卡，点领取后返回",
+      "group": [
+        "日常"
+      ]
+    },
+    {
+      "name": "领取体力",
+      "entry": "体力启动",
+      "description": "主页进好友页，点「一键领取」",
+      "group": [
+        "日常"
+      ]
+    },
+    {
+      "name": "退出应用",
+      "entry": "退出应用",
+      "description": "结束 com.nightfun.sensultra",
+      "group": [
+        "基础"
+      ]
+    }
+  ],
+  "option": {
+    "签到日": {
+      "label": "今天几号",
+      "description": "签到页要点的日期格，默认 6 号",
+      "type": "select",
+      "default_case": "6",
+      "cases": [
+        {
+          "name": "1",
+          "label": "1 号",
+          "pipeline_override": {
+            "签到当天": {
+              "target": [
+                155,
+                620
+              ]
+            }
+          }
+        },
+        {
+          "name": "2",
+          "label": "2 号",
+          "pipeline_override": {
+            "签到当天": {
+              "target": [
+                375,
+                620
+              ]
+            }
+          }
+        },
+        {
+          "name": "3",
+          "label": "3 号",
+          "pipeline_override": {
+            "签到当天": {
+              "target": [
+                595,
+                620
+              ]
+            }
+          }
+        },
+        {
+          "name": "4",
+          "label": "4 号",
+          "pipeline_override": {
+            "签到当天": {
+              "target": [
+                815,
+                620
+              ]
+            }
+          }
+        },
+        {
+          "name": "5",
+          "label": "5 号",
+          "pipeline_override": {
+            "签到当天": {
+              "target": [
+                1035,
+                620
+              ]
+            }
+          }
+        },
+        {
+          "name": "6",
+          "label": "6 号",
+          "pipeline_override": {
+            "签到当天": {
+              "target": [
+                155,
+                796
+              ]
+            }
+          }
+        },
+        {
+          "name": "7",
+          "label": "7 号",
+          "pipeline_override": {
+            "签到当天": {
+              "target": [
+                375,
+                796
+              ]
+            }
+          }
+        },
+        {
+          "name": "8",
+          "label": "8 号",
+          "pipeline_override": {
+            "签到当天": {
+              "target": [
+                595,
+                796
+              ]
+            }
+          }
+        },
+        {
+          "name": "9",
+          "label": "9 号",
+          "pipeline_override": {
+            "签到当天": {
+              "target": [
+                815,
+                796
+              ]
+            }
+          }
+        },
+        {
+          "name": "10",
+          "label": "10 号",
+          "pipeline_override": {
+            "签到当天": {
+              "target": [
+                1035,
+                796
+              ]
+            }
+          }
+        },
+        {
+          "name": "11",
+          "label": "11 号",
+          "pipeline_override": {
+            "签到当天": {
+              "target": [
+                155,
+                972
+              ]
+            }
+          }
+        },
+        {
+          "name": "12",
+          "label": "12 号",
+          "pipeline_override": {
+            "签到当天": {
+              "target": [
+                375,
+                972
+              ]
+            }
+          }
+        },
+        {
+          "name": "13",
+          "label": "13 号",
+          "pipeline_override": {
+            "签到当天": {
+              "target": [
+                595,
+                972
+              ]
+            }
+          }
+        },
+        {
+          "name": "14",
+          "label": "14 号",
+          "pipeline_override": {
+            "签到当天": {
+              "target": [
+                815,
+                972
+              ]
+            }
+          }
+        },
+        {
+          "name": "15",
+          "label": "15 号",
+          "pipeline_override": {
+            "签到当天": {
+              "target": [
+                1035,
+                972
+              ]
+            }
+          }
+        },
+        {
+          "name": "16",
+          "label": "16 号",
+          "pipeline_override": {
+            "签到当天": {
+              "target": [
+                155,
+                1148
+              ]
+            }
+          }
+        },
+        {
+          "name": "17",
+          "label": "17 号",
+          "pipeline_override": {
+            "签到当天": {
+              "target": [
+                375,
+                1148
+              ]
+            }
+          }
+        },
+        {
+          "name": "18",
+          "label": "18 号",
+          "pipeline_override": {
+            "签到当天": {
+              "target": [
+                595,
+                1148
+              ]
+            }
+          }
+        },
+        {
+          "name": "19",
+          "label": "19 号",
+          "pipeline_override": {
+            "签到当天": {
+              "target": [
+                815,
+                1148
+              ]
+            }
+          }
+        },
+        {
+          "name": "20",
+          "label": "20 号",
+          "pipeline_override": {
+            "签到当天": {
+              "target": [
+                1035,
+                1148
+              ]
+            }
+          }
+        },
+        {
+          "name": "21",
+          "label": "21 号",
+          "pipeline_override": {
+            "签到当天": {
+              "target": [
+                155,
+                1324
+              ]
+            }
+          }
+        },
+        {
+          "name": "22",
+          "label": "22 号",
+          "pipeline_override": {
+            "签到当天": {
+              "target": [
+                375,
+                1324
+              ]
+            }
+          }
+        },
+        {
+          "name": "23",
+          "label": "23 号",
+          "pipeline_override": {
+            "签到当天": {
+              "target": [
+                595,
+                1324
+              ]
+            }
+          }
+        },
+        {
+          "name": "24",
+          "label": "24 号",
+          "pipeline_override": {
+            "签到当天": {
+              "target": [
+                815,
+                1324
+              ]
+            }
+          }
+        },
+        {
+          "name": "25",
+          "label": "25 号",
+          "pipeline_override": {
+            "签到当天": {
+              "target": [
+                1035,
+                1324
+              ]
+            }
+          }
+        },
+        {
+          "name": "26",
+          "label": "26 号",
+          "pipeline_override": {
+            "签到当天": {
+              "target": [
+                155,
+                1500
+              ]
+            }
+          }
+        },
+        {
+          "name": "27",
+          "label": "27 号",
+          "pipeline_override": {
+            "签到当天": {
+              "target": [
+                375,
+                1500
+              ]
+            }
+          }
+        },
+        {
+          "name": "28",
+          "label": "28 号",
+          "pipeline_override": {
+            "签到当天": {
+              "target": [
+                595,
+                1500
+              ]
+            }
+          }
+        },
+        {
+          "name": "29",
+          "label": "29 号",
+          "pipeline_override": {
+            "签到当天": {
+              "target": [
+                815,
+                1500
+              ]
+            }
+          }
+        },
+        {
+          "name": "30",
+          "label": "30 号",
+          "pipeline_override": {
+            "签到当天": {
+              "target": [
+                1035,
+                1500
+              ]
+            }
+          }
+        },
+        {
+          "name": "31",
+          "label": "31 号",
+          "pipeline_override": {
+            "签到当天": {
+              "target": [
+                155,
+                1676
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "agent": [],
+  "group": [
+    {
+      "name": "基础",
+      "label": "基础"
+    },
+    {
+      "name": "日常",
+      "label": "日常"
+    }
+  ],
+  "github": "https://github.com/mmmx1016-gif/MaaFwApp"
+}
