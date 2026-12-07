@@ -1,5 +1,6 @@
 package com.aliothmoon.maafw.update
 
+import com.aliothmoon.maafw.BuildConfig
 import com.aliothmoon.maafw.R
 import com.aliothmoon.maafw.constant.MiscConstants
 import com.aliothmoon.maafw.i18n.uiTextFromFramework
@@ -34,6 +35,8 @@ internal class GitHubReleasesApi(
         val release: Release,
         val version: Version,
         val asset: Asset,
+        /** 发版说明里声明的 versionCode；编号体系切换（0.4.x → 0.1.x）后仍能判断新旧 */
+        val versionCode: Int? = null,
     )
 
     internal data class Asset(
@@ -85,18 +88,28 @@ internal class GitHubReleasesApi(
                 if (!version.allowedFor(channel)) return@mapNotNull null
                 if (channel == UpdateChannel.STABLE && candidate.prerelease) return@mapNotNull null
                 val asset = selectAsset(candidate.assets, abi) ?: return@mapNotNull null
-                Eligible(candidate, version, asset)
+                Eligible(candidate, version, asset, declaredVersionCode(candidate.body))
             }
-            .maxByOrNull { it.version }
+            .let { list ->
+                // 只要有一条声明了 versionCode，就按它论新旧：0.1.24 比 0.4.0 新，semver 比不出来
+                val coded = list.filter { it.versionCode != null }
+                (if (coded.isNotEmpty()) coded.maxByOrNull { it.versionCode!! } else list.maxByOrNull { it.version })
+            }
 
     /** tag 有没有 `v` 前缀都认；不看渠道 */
     fun releaseFor(releases: List<Release>, version: Version, abi: AndroidAbi): Eligible? =
         releases.firstNotNullOfOrNull { candidate ->
             if (UpdateVersion.parse(candidate.tag) != version) return@firstNotNullOfOrNull null
-            selectAsset(candidate.assets, abi)?.let { Eligible(candidate, version, it) }
+            selectAsset(candidate.assets, abi)?.let {
+                Eligible(candidate, version, it, declaredVersionCode(candidate.body))
+            }
         }
 
     fun releasesPageUrl(repository: String): String = "https://github.com/$repository/releases"
+
+    /** 发版说明里写 `versionCode: 24` 时以它为准，兼容公测 0.1.x 与早期 0.2–0.4 的编号断层 */
+    fun declaredVersionCode(body: String?): Int? =
+        body?.let { VERSION_CODE_DECLARATION.find(it)?.groupValues?.getOrNull(1)?.toIntOrNull() }
 
     /**
      * 单 ABI 包先挑同 ABI 的变体（标记按优先级排），没拆到再回退 universal；
@@ -161,6 +174,8 @@ internal class GitHubReleasesApi(
     private fun Int.isSuccess(): Boolean = this in 200..299
 
     private companion object {
+        val VERSION_CODE_DECLARATION = Regex("""versionCode\s*[:：]\s*(\d+)""", RegexOption.IGNORE_CASE)
+
         const val PAGE_SIZE = 100
         const val MAX_PAGES = 3
         const val TOO_MANY_REQUESTS = 429
@@ -247,7 +262,9 @@ internal class GitHubUpdateClient(
         }
         val (release, version) = api.latestEligible(releases, request.channel, request.abi)
             ?: return UpdateCheckResult.SourceFailed(source, UpdateCheckFailure.NO_MATCHING_ASSET)
-        if (version <= currentVersion) {
+        val declared = api.declaredVersionCode(release.body)
+        val newer = if (declared != null) declared > BuildConfig.VERSION_CODE else version > currentVersion
+        if (!newer) {
             UpdateCheckResult.UpToDate(source, release.tag)
         } else {
             UpdateCheckResult.UpdateAvailable(
