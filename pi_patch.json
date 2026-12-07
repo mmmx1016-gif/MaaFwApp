@@ -2,5 +2,7 @@
   "id": "2026-12-07-boot-timeout",
   "url": "https://aka.doubaocdn.com/s/dS5wEgZFMh",
   "sha256": "80572d65d637a15ae13a201b34a11dce66899799bc53f67c9e891d2fda7b3319",
-  "enabled": true
+  "enabled": false,
+  "max_version_code": 25,
+  "note": "0.4.1.25 起包内 PI 已包含该补丁全部内容（含战斗托管节点）。继续下发会把新包的 tasks.json 覆盖回 67 节点旧版，故停用。"
 }
